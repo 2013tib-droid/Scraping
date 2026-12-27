@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ringkas Pagi — 27 Desember 2026</title>
+<style>
+:root {
+  --bg: #f7f5f0; --kertas: #fffdf9; --teks: #1c1b18; --redup: #6f6c65;
+  --garis: #e4e0d7; --sorot: #efebe2; --tautan: #8a3324;
+  --utama: #a5700a; --makro: #b5462f; --pajak: #0f7482; --pasar: #2e7d5b; --politik: #3b5fa8; --global: #7a4fa0; --ai: #b0336f;
+  --naik: #1f7a4d; --turun: #b3261e;
+  --bayang: 0 1px 2px rgba(30,25,15,.06), 0 6px 20px -8px rgba(30,25,15,.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131417; --kertas: #1b1c20; --teks: #e9e6e0; --redup: #9a978f;
+    --garis: #2b2d33; --sorot: #22242a; --tautan: #e8a88f;
+    --utama: #e9c060; --makro: #e58a72; --pajak: #5ec3d0; --pasar: #6cc59c; --politik: #8fabe8; --global: #bc9be0; --ai: #ee8fbd;
+    --naik: #6ecf9c; --turun: #f08a80;
+    --bayang: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -8px rgba(0,0,0,.6);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 3.4rem; scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 0 0 4rem;
+  background: var(--bg); color: var(--teks);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%; overflow-wrap: anywhere;
+}
+a { color: inherit; }
+/* Lebar dipegang satu variabel supaya wadah dan navigasi lengket tidak pernah
+   berbeda — kalau keduanya bergeser sendiri-sendiri, tombol navigasi berhenti
+   sejajar dengan teks di bawahnya. */
+:root { --lebar: 42rem; }
+.bungkus { max-width: var(--lebar); margin: 0 auto; padding: 0 1.1rem; }
+
+/* --- masthead ------------------------------------------------------------ */
+.kepala { padding: 2.4rem 0 1.4rem; }
+.merek {
+  font: 600 .74rem/1 system-ui, sans-serif; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--redup);
+}
+.kepala h1 {
+  font: 700 clamp(1.9rem, 6vw, 2.5rem)/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  margin: .45rem 0 .6rem; letter-spacing: -.015em;
+}
+.kepala h1 small { display: block; font-size: .5em; font-weight: 400; color: var(--redup); margin-top: .2rem; letter-spacing: 0; }
+.angka { display: flex; flex-wrap: wrap; gap: .45rem; font-size: .8rem; color: var(--redup); }
+.angka span { background: var(--sorot); border-radius: 999px; padding: .2rem .7rem; }
+.angka b { color: var(--teks); font-weight: 600; }
+/* Pintu ke kalender berita (inti/kalender.py): sebaris dengan merek, rata
+   kanan. Tempat itu dipilih karena di sanalah menu halaman lain di proyek ini
+   berada — satu kebiasaan, bukan dua. Warna tautan, bukan pil berbingkai:
+   pil membuatnya bersaing perhatian dengan judul edisi di bawahnya, padahal
+   yang dibaca pagi-pagi adalah judulnya. */
+.atas { display: flex; align-items: center; justify-content: space-between; gap: .9rem; }
+.ke-arsip {
+  text-decoration: none; white-space: nowrap; color: var(--tautan);
+  font: 600 .82rem/1 system-ui, sans-serif;
+}
+.ke-arsip:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* --- navigasi lengket ----------------------------------------------------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--garis);
+}
+.nav ul {
+  list-style: none; margin: 0 auto; padding: .5rem 1.1rem; max-width: var(--lebar);
+  display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: none;
+}
+.nav ul::-webkit-scrollbar { display: none; }
+.nav a {
+  display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap;
+  text-decoration: none; font-size: .8rem; font-weight: 600;
+  padding: .35rem .75rem; border-radius: 999px; border: 1px solid var(--garis);
+  background: var(--kertas);
+}
+.nav a i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--warna); }
+.nav a em { font-style: normal; font-weight: 500; color: var(--redup); }
+
+/* --- bagian --------------------------------------------------------------- */
+section { --warna: var(--makro); margin-top: 2.6rem; }
+section.utama { --warna: var(--utama); }
+section.utama .sorotan { margin-bottom: .8rem; }
+section.pajak { --warna: var(--pajak); }
+section.pasar { --warna: var(--pasar); }
+section.politik { --warna: var(--politik); }
+section.global { --warna: var(--global); }
+section.ai { --warna: var(--ai); }
+.judul-bagian { display: flex; align-items: baseline; gap: .7rem; margin-bottom: 1rem; }
+.judul-bagian::before { content: ""; width: .35rem; height: 1.3rem; background: var(--warna); border-radius: 2px; align-self: center; }
+.judul-bagian h2 { font: 700 1.15rem/1.2 system-ui, sans-serif; margin: 0; letter-spacing: -.01em; }
+.judul-bagian small { font-size: .78rem; color: var(--redup); }
+
+/* --- sorotan (item pertama) ------------------------------------------------ */
+.sorotan {
+  background: var(--kertas); border-radius: 14px; padding: 1.1rem 1.2rem 1rem;
+  border-left: 4px solid var(--warna); box-shadow: var(--bayang); margin-bottom: .6rem;
+}
+/* Di ponsel gambar duduk di atas, selebar kartu.
+
+   Berdampingan tidak muat di lebar ponsel, dan ruginya lebih besar daripada
+   kelihatannya: kolom `auto` untuk gambar memesan lebarnya sepanjang tinggi
+   kartu, bukan hanya setinggi gambarnya. Di layar 390 px teks tinggal 192 px,
+   jadi bukan cuma judul yang pecah dua kata per baris — meta, alasan, dan
+   seluruh ringkasan ikut terjepit di kolom sempit itu sementara ruang di
+   sebelah kanan, di bawah gambar, menganggur sampai kartu habis. Menumpuk
+   mengembalikan lebar penuh ke semua teks.
+
+   `object-fit: cover` menerima perbandingan sisi apa pun yang dikirim penerbit
+   (830x556, 620x413) tanpa penyok, dan tingginya dibatasi supaya satu kartu
+   tidak menghabiskan satu layar — ini ringkasan pagi, bukan galeri. Ruang
+   gambar tetap dipesan lewat `aspect-ratio`, jadi teks di bawahnya tidak
+   melompat saat gambar akhirnya datang.
+
+   Batas tingginya sengaja dalam piksel, satu-satunya di berkas ini yang bukan
+   rem: pembaca yang menaikkan ukuran huruf sistem meminta teks yang lebih
+   besar, bukan foto yang lebih besar. Dengan rem, justru gambarnya yang ikut
+   tumbuh dan mendorong teks itu makin jauh ke bawah. */
+.sorotan.bergambar { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: .85rem; }
+.sorotan.bergambar .isi { grid-row: 2; }
+.sorotan .isi { min-width: 0; }
+.thumb {
+  width: 100%; aspect-ratio: 16 / 9; max-height: 176px; grid-row: 1;
+  border-radius: 10px; object-fit: cover;
+  display: block; background: var(--sorot); border: 1px solid var(--garis);
+}
+
+/* Dari 34rem ke atas teks masih kebagian ~21rem setelah gambar mengambil
+   bagiannya — di situ berdampingan baru lebih baik daripada menumpuk, dan
+   gambar kembali jadi thumbnail persegi di kanan. Ambangnya bukan 24rem
+   seperti dulu: pada ponsel terlebar sekalipun (430 px) cara lama hanya
+   menyisakan 232 px untuk teks, jadi yang perlu dikecualikan bukan layar
+   tersempit, melainkan semua layar ponsel. Urutan DOM-nya tetap teks dulu,
+   jadi judul yang pertama dibaca pembaca layar. */
+@media (min-width: 34rem) {
+  .sorotan.bergambar {
+    grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: start;
+  }
+  .sorotan.bergambar .isi { grid-row: 1; }
+  .thumb {
+    width: 6.5rem; height: 6.5rem; aspect-ratio: auto; max-height: none;
+    grid-row: 1; grid-column: 2;
+  }
+}
+.sorotan h3 {
+  font: 700 clamp(1.25rem, 4.6vw, 1.5rem)/1.25 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  margin: 0 0 .5rem; letter-spacing: -.012em;
+}
+.sorotan .ringkas { font-size: .96rem; opacity: 1; }
+
+/* --- item biasa ----------------------------------------------------------- */
+.daftar { list-style: none; margin: 0; padding: 0; }
+.daftar li {
+  display: grid; grid-template-columns: 1.6rem 1fr; column-gap: .6rem;
+  padding: .85rem 0; border-bottom: 1px solid var(--garis);
+}
+.daftar li:last-child { border-bottom: 0; }
+.nomor {
+  font: 700 .8rem/1.9 ui-monospace, "SF Mono", Consolas, monospace;
+  color: var(--warna); padding-top: .05rem;
+}
+.daftar h3 {
+  font: 600 1.06rem/1.35 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  margin: 0 0 .25rem;
+}
+h3 a { text-decoration: none; }
+h3 a:hover { color: var(--tautan); text-decoration: underline; text-underline-offset: 3px; }
+
+/* --- meta, ringkasan, liputan --------------------------------------------- */
+.meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem;
+  font-size: .76rem; color: var(--redup); margin: 0 0 .4rem;
+}
+.sumber { font-weight: 600; color: var(--teks); }
+.media {
+  font-weight: 700; color: var(--warna); background: color-mix(in srgb, var(--warna) 12%, transparent);
+  padding: .05rem .5rem; border-radius: 999px;
+}
+.tinggi {
+  font-weight: 700; color: var(--utama); background: color-mix(in srgb, var(--utama) 14%, transparent);
+  padding: .05rem .5rem; border-radius: 999px;
+}
+/* Status arah. Bentuknya ikut membedakan, bukan hanya warna: panah naik/turun
+   tetap terbaca oleh mata yang tidak membedakan merah-hijau. Netral tidak
+   diberi lencana sama sekali — sebagian besar berita netral, dan menandai
+   semuanya berarti tidak menandai apa pun. */
+.arah {
+  font-weight: 700; padding: .05rem .5rem; border-radius: 999px;
+  color: var(--nada); background: color-mix(in srgb, var(--nada) 14%, transparent);
+}
+.arah.positif { --nada: var(--naik); }
+.arah.negatif { --nada: var(--turun); }
+.alasan {
+  margin: 0 0 .4rem; font-size: .88rem; font-weight: 600; color: var(--warna);
+  padding-left: .6rem; border-left: 2px solid var(--warna);
+}
+.ringkas { margin: 0; font-size: .92rem; opacity: .86; }
+.juga { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin: .5rem 0 0; font-size: .72rem; color: var(--redup); }
+.juga a {
+  text-decoration: none; background: var(--sorot); border-radius: 6px;
+  padding: .1rem .45rem; color: var(--teks); opacity: .8;
+}
+.juga a:hover { opacity: 1; }
+.lagi { color: var(--redup); }
+.terjemah { font-style: italic; cursor: help; }
+
+/* --- layar lebar ----------------------------------------------------------- */
+/* Wadahnya melebar ke 80% viewport, tapi isinya pecah jadi dua kolom di titik
+   yang sama. Keduanya satu paket, bukan dua keputusan: satu kolom selebar
+   1.500 px berarti baris ~200 karakter, dan mata kehilangan jejak saat kembali
+   ke awal baris berikutnya. Dipecah dua, tiap kolom ~700 px — senyaman versi
+   sempit, tapi layarnya terpakai.
+
+   Ambangnya 70rem (~1.120 px), bukan 1.024: pada laptop 1.024 px dua kolom
+   dari 80vw tinggal ~390 px masing-masing, dan kartu sorotan hanya menyisakan
+   ~260 px untuk teks setelah gambarnya. Di bawah ambang ini semuanya tetap
+   satu kolom 42rem seperti sebelumnya — ponsel dan tablet tidak tersentuh. */
+@media (min-width: 70rem) {
+  :root { --lebar: min(80vw, 96rem); }
+
+  /* Blok utama: enam kartu berdampingan dua-dua, bukan menumpuk sendirian. */
+  section.utama .kartu {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem;
+  }
+  section.utama .sorotan { margin-bottom: 0; }
+
+  /* Bagian lain: sorotan di kiri, daftar bernomor di kanan — judul bagiannya
+     membentang di atas keduanya. */
+  section:not(.utama) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem; align-items: start;
+  }
+  section:not(.utama) .judul-bagian { grid-column: 1 / -1; }
+  section:not(.utama) .sorotan { margin-bottom: 0; }
+  .daftar li:first-child { padding-top: 0; }
+
+  /* Ruang yang bertambah dipakai gambar, bukan dibiarkan jadi margin. */
+  .thumb { width: 8rem; height: 8rem; }
+}
+
+/* --- kaki ------------------------------------------------------------------ */
+footer {
+  margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--garis);
+  font-size: .78rem; color: var(--redup); line-height: 1.7;
+}
+footer a { color: var(--tautan); }
+.kosong { color: var(--redup); font-style: italic; padding: 3rem 0; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="bungkus">
+    <header class="kepala">
+      <div class="atas">
+        <div class="merek">Ringkas Pagi</div>
+        <a class="ke-arsip" href="index.html">Kalender berita →</a>
+      </div>
+      <h1>Minggu, 27 Desember 2026
+        <small>Berita 24 jam terakhir, sampai 05:00 WIB</small></h1>
+      <div class="angka">
+        <span><b>60</b> peristiwa</span>
+        <span>dari <b>968</b> artikel</span>
+        <span><b>253</b> sumber</span>
+      </div>
+    </header>
+  </div>
+  <nav class="nav"><ul><li><a href="#utama" style="--warna: var(--utama)"><i></i>Penting Pagi Ini<em>6</em></a></li><li><a href="#makro" style="--warna: var(--makro)"><i></i>Makro &amp; Kebijakan<em>12</em></a></li><li><a href="#pajak" style="--warna: var(--pajak)"><i></i>Perpajakan<em>10</em></a></li><li><a href="#pasar" style="--warna: var(--pasar)"><i></i>Pasar &amp; Emiten<em>10</em></a></li><li><a href="#politik" style="--warna: var(--politik)"><i></i>Politik &amp; Sosial<em>6</em></a></li><li><a href="#global" style="--warna: var(--global)"><i></i>Global<em>8</em></a></li><li><a href="#ai" style="--warna: var(--ai)"><i></i>AI<em>8</em></a></li></ul></nav>
+  <div class="bungkus">
+    <section class="utama" id="utama">
+      <div class="judul-bagian"><h2>Penting Pagi Ini</h2><small>dampak tinggi, lintas bagian</small></div>
+      <div class="kartu">
+      <article class="sorotan bergambar">
+        <div class="isi">
+          <h3><a href="https://www.cnnindonesia.com/nasional/20261226202248-20-1443212/prabowo-menerima-20-akademisi-ekonomi-di-hambalang">Prabowo Menerima 20 Akademisi Ekonomi di Hambalang</a></h3>
+          <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="media">27 media</span> <span class="sumber">cnnindonesia.com</span> <span>20:30 WIB</span></p>
+          <p class="alasan">Liputan luas</p>
+          <p class="ringkas">Presiden RI Prabowo Subianto menerima sekitar 20 akademisi bidang ekonomi dari sejumlah perguruan tinggi di Indonesia.</p>
+          <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRmdKVGE0NVU4YktiM3NBN01ZLTBKTFV4X3VVMkowY1ViRFNkQU5Db0NTckZuVllFUU04M3VwVWZpLXhjQ2tSRllOZWt4cWFKSE15VEZjZ2dNMTJuMGNEaUZnbG15a2ZMQ0xjOXZlV09pcnU1UHdaVFpnYXdFaHFyOG5mY05KUXZsdWJET0dXcEd0eEVtdFpzejc3amZTRFBkdVQ3UU5wOWR2bm_SAa4BQVVfeXFMTXMtb0FzSEZQSzk4cFdNQUk5dFc1LWc5Um1hdVRCZmN5aGRVZ0V1c04tdHEyT3RGa2Q4Q2FwUTFVXy1CR05URmZLVDBGUnVsVmhIUEp0NEhCaUtkRnpJSGl0eXhPaEIzNnJwSmVST2REeDlPU2tBaWptbEl4TktCR0ZxcHo2QlYzdmdHa28xOUZ3SlBWeUFYaEJteWNONkttVDNORUFTWFBtM3U2NHJn?oc=5">antaranews.com</a><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxQbDdfYWlXWEN0YkhaV1VKaGIxaTZqWGFzaGpySTNTanY1Tmp5QVJaZFdYU1NhRlRlOGlZSzRoOEIwdXdsYUpLT3gxQkphNkJyd3Q1MHVISk9WUzBOOUNRRkJyNkdnZ0JEUnI1WUU3enRuakpScW43YVZDWk9UWXhGRVB2enNhamlNRGFpVE9rdWpqQTVw?oc=5">beritasatu.com</a><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNNVU0QkYzNkcta1BiVDZ1WDVzQVdTVzVYMXBITllHMU5zOHVPNEo4c3dmVlowc1FZRWtzZUd5d2RTS1VCdktaMkYwaVV6UEtES2VONzcxYktfelA1ZHBsQk9RQVdGUEJhNW5YVFpZY29qZ09MUUhUWGV4eElsaWxNa1NjS2d0YjdlVFBOVkIwREpGckMzbTVVUXJtdnJiVzU3ZGhYeUZPTUs4SXJhLVE?oc=5">borneonews.co.id</a><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFBLLXdKQmt1azhJLXZodHRpeEZXMTFoQ2VqS1RJaGtrSmVqMnB1LXl3aVlsQlM0Z09HbXJUNlFaTUNsT0p1QUUzMnQxeFo5X0ZwRnU4SGpZdmNwNXRwc1VNd0ZBQUdTVE1mRWxJZWNxVU1wZjNWTHh5Xy1R?oc=5">centralbatam.co.id</a><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE5qQUlMLURJOE80dGJnRm5DOHg3Mk9IbkpaZ3VYcmMzZm85UlJyZXRaOUlXdEdsNHRudlVneldERTJfdmxtNXVObU9EU29VMUJiVVNaemJ6NlhpWi1TQjIxeXNhbGZBbVFmY2lyakFSMA?oc=5">cwibc.co.id</a><span class="lagi">+21 lagi</span></p>
+        </div>
+        <img class="thumb" src="https://akcdn.detik.net.id/visual/2026/12/26/prabowo-subianto-1798291710866_169.jpeg?w=360&amp;q=90" alt="" loading="lazy" decoding="async" width="208" height="208">
+      </article>
+      <article class="sorotan">
+        <div class="isi">
+          <h3><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPRzhaakZuSzNRaUFaXzA3Wk1kUHJYaWN1dXVFRWliY0o3OG1mSzFkZ0ZQLTdybFVjeEttYjZKamM3U1BDU3ZsbmZ4UDlmTUNGaHpXY05pV0REWkhEeXpuR0piLUtVWm1ZZmxHQWlpMVEzblRoQWVOWE1wSDdOemRSdFRIdFIxaW8yVUFtandCS0xzaXRyeVl6ald2ZU5JeFVQcm1GRlhHV2ZfRjN4dFpn?oc=5">Tak Sembarangan, DJP Pastikan Penyanderaan Bukan untuk WP Patuh</a></h3>
+          <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="media">10 media</span> <span class="sumber">news.ddtc.co.id</span> <span>12:00 WIB</span></p>
+          <p class="alasan">Liputan luas</p>
+          
+          <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE1maWN0dFBtM1gwV1lUaDRxcW5ZOVFRVWk4NUhFS2hVYzhobkU2Q1lkWlNmLTZwcUJ4R1hyMTdqV0w4NTktTWF4c0cwblpMUWJUVFQ3TlN4cDY3Qlg0cWdkM3B1VEpzV2FYUmNCUTdscEVQSThoekhF?oc=5">beritajejaring.co.id</a><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5XdVp0TnZ3RldjQ0dsNUZxR1J6WnRlOE1jcUxVUDcySnpsUU5vWS1tcUFUNnJPcTZIMGNpSFhaYTdvREhON2hwbVNLQTFYR3FhT1FzYUpxNDJhRWJrczFEckNR?oc=5">cwibc.co.id</a><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxNbFJ1ZFNxb2o4dUdaM3hqbEVWQjdRUVR6MDRiQzczVzlKcDBIOU9PeENqSF9fX0U5ODVlOHN2Um1OYzlBVmhiZG9lRUhFVEVObHFLOHlPVVZpSXkxYkVoWS0wOVNsbHNBMzlHZnFLYnhNTW5nWTkwM01vTURyMHQySlpnQ0QyQUZSRHBmalFQVXl2NlNEVkljWG5iWDJ5b2h2S21RVC03ck5ackZfel80dFNPV0M5V0o3TXdrVDA3ZG5GTXZOaDVxLWhxU1JudUZRMThUM2pRa2l0SVcyaFhqWUpySVA?oc=5">detiksuararakyat.id</a><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPRjQwdy1tbzZHek9wRXRhUDdnRWpXeXd4V2lzTHRoNG9aTnI4QVA1SEIyZHh0OExQU3dsNDFZUHB2X0FLeEx5WEljWnlVY3lsNkh1c0VidWdCQ21ZNnNtU05WRVVFdHRHd2JsZjBKem8tQURPVFNsWF81Vk5Pa1gyWW1hTXpnSTBxVGVGYmhLbnJncWpvMTFndG9DUDBqZ00?oc=5">economy.okezone.com</a><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOUkJmc0U4VXhhdDlSVGVYczFXemlweFRQaHVQZlhCV2NHV1hZMXZmaENzelVrS2RLOXdDWGVELTZhVnU0TW9hcHY2S2c5RnZkenJHWWlMX3ZZM1NUSDkxZ3ZUUmZSOExCb2VkNHlHVjFYeUpBYXdiRWpzcTFJcTJIcm9GOWl2MzRtejNjeVFrc0ptZUJUTzZSWA?oc=5">gadget.qoo10.co.id</a><span class="lagi">+4 lagi</span></p>
+        </div>
+        
+      </article>
+      <article class="sorotan bergambar">
+        <div class="isi">
+          <h3><a href="https://www.cnbcindonesia.com/market/20261225225331-17-797261/bursa-saham-ri-sepi-ipo-cuma-9-emiten-melantai-sepanjang-2026">Bursa Saham RI Sepi IPO, Cuma 9 Emiten Melantai Sepanjang 2026</a></h3>
+          <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="arah positif" title="ipo">↑ positif</span> <span class="media">6 media</span> <span class="sumber">cnbcindonesia.com</span> <span>09:00 WIB</span></p>
+          <p class="alasan">Liputan luas</p>
+          <p class="ringkas">Sepanjang 2026, hanya 9 perusahaan yang IPO di Indonesia, jauh berkurang dari tahun lalu.</p>
+          <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQUTNQR3V5T0VacTdDRTlQOVdRMmh5YmVEazdmMUs4U1RRWDIyWEI3RFhfX01COWx5TjBJb08ta0F3UV9OWDlqSHhobzVvak03b1RHZHR0Tnk1cXBIc2Q1WEhuelBxclJSQ0RGcXhQMUpxeUxtaWwyWi1WYU1qLXB3dzdTaFNjZFBDYncwTEdTc2YxVTNSYVUzckE2QnVMekdnYXc4eUo4OTZPQkM3NXVvOFBQa1RwQ1lBMGV0OWpB?oc=5">digivestasi.com</a><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxObEU2X2k1TFhaVWtyTDl1Wkw2OEFVcWdneDVDYmw4cEdocFdXdzlqUVJCZHo0UFo0SVByNTRzYmhld0VVT3lpNjlYUHNBTTBWRzN5VWhuMHBXSVNyQ2kyVzg2TVo2b05VaWFYaW9SbUVrQl8wVDBDT3JUY29qOXg4ZVI0QTB0X0sySFE?oc=5">feedberry.com</a><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxNdDZBNFByUG1PU1dEQ09wOFdCM0NCN2ZOY1RxWFRmeGVfV0FUMDFqUi1tZ1NvOEpCdGhINUJaSVBiY3gtZllQRGY1SkEzRUZwMk50WkpiU1RCbXdHLWZjNUZjY0hzNkFURlFDaHh3cHYzVnViWENpbjlsZGlkZE5lZ0EweEg3SkdBU1NheWVQUjdYcHJ0YUk4VzlJN0xSU2xURk1XQXlNWjFkZ195YzBJd2Vn?oc=5">journalistindependent.com</a><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZMjV3NWNkNkF2SjRnTXZqUk5EZDZJaHBGZWNDQU1wN01LNGRNUk9SRnJMUW5uVE9CSkE2b0pzZUE3RHpTNkhRMEZnZmR3N1RSU0htZlNkTUdndVdoZ3c?oc=5">pintu.co.id</a><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcFd5YWJrWFUwaVZiOHlGcnpoR3QzLWx0VnM0WTBPbEVkRDFvN1NrMGl3ODgzeEVzUloxQTZzTGRhWFotOEt1Mjhxbi1VaF8xRlY4MTFIc2J3eVlSY2JBcEJsUjlzeVU5S0hINU1jbDZtdHZwWkFYR1hfSmppZjhMYzhVa29MQTg4UDlQNTFwVXI3ZWlLb2NKd2FNVFF2SjdhVVl5cDdHTTZVQdIBrwFBVV95cUxNNzdYSFY3dDIyblZXb3pZcTI2SnBiRWltSHI1ZFpNaFdydUh6ZldZWTN4Q3M1dk0xVmJGSVJpV1Z3NHB5MWk0WXRJWjVQSEIxSjMyRTZISklGTlYzNWtab3RmOU5CekIwODZRU0EyX3FRZTJmdkFOaElCZURKelJzVEZxdWFQcVJ1S1dNUWhoOFdpMVNwbHZUSHgwNG1YS29aWGJKLWxLNVFURks2Zm1z?oc=5">wartaekonomi.co.id</a></p>
+        </div>
+        <img class="thumb" src="https://awsimages.detik.net.id/visual/2026/10/19/layar-menampilkan-pergerakan-indeks-harga-saham-gabungan-ihsg-di-gedung-bursa-efek-indonesia-bei-jakarta-senin-19102026-1792382403963_169.jpeg?w=1200&amp;q=90" alt="" loading="lazy" decoding="async" width="208" height="208">
+      </article>
+      <article class="sorotan">
+        <div class="isi">
+          <h3><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxNM3hUeGMwa2hfSGRBU2NJdmxIVmJkNFpjekcxMU1MZEJ5SVFoOHpCcDBfVURLdEtDNzFWNzZLbktCS2t2N2VrSFhrWG40VjFfV3ZHRnZtQ0JrMDlLZ0F2TE40d0FvRW9ha3lEeGlMNy1IRHk2QTJMZGRKcXRFZjdTRWpEeUVuYkJsRWMyQTNKY0FEMU1YaU5pOW5yU19CR3MyeEVWakdJakRDQ1pZU25CLUd3?oc=5">Pajak dan Biaya Hidup Cekik Kelas Menengah, DPR Desak Pajak Progresif Lebih Adil</a></h3>
+          <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="media">6 media</span> <span class="sumber">kabarbursa.com</span> <span>14:12 WIB</span></p>
+          <p class="alasan">Liputan luas</p>
+          
+          <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNQnJBRjdnVlpKd1NjWFE5Ylp5LW5LVEJ5SUQ5YW81d0pBVDJYY1dKUmk3c2NHSEVFWlNVRlVRN0Y3S2daUU9JRHlwVFRRNmV5RDB5SmdGVTN4aGxhZUJwbUZwSVBvZlhrZ2VzaU9oa2czUmdFWHA5RUVoT3FMaXBiX0pKeG9pUlNSWnFWMEgtQ2s1Qm1VNXNBWkRKSnRnTklnZEp3WXNRdEtXeHlGTFpYSWl3dkY?oc=5">aktual.com</a><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPRkl0cjZCdWN2eHAxWWRWYTdEdENGOUtiVHlNdGJveHZhVjg0U0UtOWNXcXdENVh4UFlVSi1xNjBJQURNLXk3TGVjWHE1clEwWWNJWi1LZ1pYN1ZoSnl3S2lDaFE3cjBaMndRRXl2WDd0UXRIYUw4OHFqMXhxUXliRGhkMGQweXk1NW5XRnItSFNUcDJhZHZ2MUdMcjduSE1qUXRKTXpvZw?oc=5">katakini.com</a><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPMmVYVXNuV0I1YWNwU29UMjh6VzFnb0RDci1sZmZkUjNhQlo0V00tbnVzd3VWSEZUN3B1NkZJSzBEZWNVLTFYR3ZXTm5NWVZlNFpQaTBhaUc4UC04bUhVNGNUbGh4aXJrRTBaOTl1VWNjNkQ2dFNqOVczRmtrbUo4SVhQMFBhcFN6MzZ3VTVhRGhIUG0xb3h2SV8xbkVFYVNkazhqV2pwRllEQQ?oc=5">law-justice.co</a><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxPY3U3eGtWUk9OOWJkVTI2RGZQX1c2ZVZRSnhxM3JEeWtKN2Rjb3c5Y3JSTDdUdURoNHp0bjBtel9fWFpublhET3NmazRvdnB1dFpmTXdPMjhYWVhOUS1LYkFRMmxHTnloWTJEbWpyMGtGQlhXR0hVb21sRHMtX190TlhTY3BMMFRrTkpQSWNwaF9fYXJEMFhPQldzQ1pEaWp3NFlMa2dpc2dYLVluQk9HWFdHWXBGZw?oc=5">suarainvestor.com</a><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQZ2JwZ2x5ZC1PQU5fOUNHeFNJdndqUXdRNUFmYlZneU8yUVNkN0d4WlpCTzRoano4VXBLV0YzeXRvVklteVlaWFF3MTFybWRiR2hncDRhZEpoRHpYWlN1ZFhyaU50S3ZxUXhseTZjOEthS2tIeURvdlR6aF85X2pPLW5HZElPZnVlWHdqeGRB?oc=5">web.lintaslampung.com</a></p>
+        </div>
+        
+      </article>
+      <article class="sorotan bergambar">
+        <div class="isi">
+          <h3><a href="https://www.liputan6.com/bisnis/read/8360247/harga-emas-antam-26-desember-2026-stabil-cek-daftar-terbarunya">Harga Emas Antam 26 Desember 2026 Stabil, Cek Daftar Terbarunya</a></h3>
+          <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="media">5 media</span> <span class="sumber">liputan6.com</span> <span>09:37 WIB</span></p>
+          <p class="alasan">Liputan luas</p>
+          <p class="ringkas">Petugas menunjukkan sampel logam mulia di Butik Emas Antam, Jakarta, Kamis, (23/7/2020). Usai cetak rekor ke posisi termahalnya di Rp 982 ribu, harga emas PT Aneka Tambang Tbk (Emas Antam) kembali turun Rp 5.000 menjadi Rp 977 ribu per gram pada perdagangan hari ini. (Liputan6.com/Angga Yuniar)</p>
+          <p class="juga"><span>juga di</span><a href="https://www.antaranews.com/berita/5937728/simak-harga-tiga-jenama-emas-di-pegadaian-pada-sabtu-ini">antaranews.com</a><a href="https://mediaindonesia.com/ekonomi/971525/harga-emas-antam-hari-ini-stabil-di-rp2442000-per-gram">mediaindonesia.com</a><a href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxOb1p2RnBncktacHdoTnpfd2hHWnBaMVgyVjBxMlgwNnRsSVFwNVdjYVN2VEhqY0VVd214dHZUanBYU0szcGl1bjVzbFliZzg2ZVE1TUFQdTFlN0VFV2VXakJSdmNFX0FKeEJTaWtLT0lMUXo1My00SmZReU4tWlR3dTROOS05YXhCbGNwYzlfRUJaOHY2UWtCS2FaeWNReTBxblN2amdMWVJ4Nldac0ROeG1ydy1NYy0yREZEZlVwaVVCdjM0M0Z3RkhuT0hLUDhUTnpkeg?oc=5">palembang.tribunnews.com</a><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxQYy1mQXFzRjNPYy0tQ0xxU3V1N2xHSXRZTkR4MmY3Z0pXcUpBYmJsM05aUzZuMFhfYU9aUnd1MlIxZVFOazlvaGJjLVFmN2paTW9EME9EcDl6Q2dBTjRpcXcwRXd5VmpnX1JBdnRhUi1CUVNZLWRRbWZyY2x6X3Njd0gwUnhPQk0tYU9MMjNycjNFT09tcEhybTRVQm1tRmUxaGUwU0NlM1pkT2J0emxnUmc5ZERQeTM3UFlGeVpjNzhuVnNuZElxNUhSM0xuNVB2LWl2eEZB?oc=5">sumsel.tribunnews.com</a></p>
+        </div>
+        <img class="thumb" src="https://cdn0-production-images-kly.akamaized.net/zYesWhqlUB2xrpacKguo4RE3Z9c=/673x379/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/3188320/original/078196100_1595493634-20200723-Usai-Cetak-Rekor_-Harga-Emas-Antam-Kembali-Turun-IQBAL-2.jpg" alt="" loading="lazy" decoding="async" width="208" height="208">
+      </article>
+      <article class="sorotan bergambar">
+        <div class="isi">
+          <h3><a href="https://news.republika.co.id/berita/tqmfth409/trump-tak-akan-veto-uu-larangan-ekspor-cip-ini-reaksi-china">Trump tak akan Veto UU Larangan Ekspor Cip, Ini Reaksi China</a></h3>
+          <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="arah negatif" title="larangan ekspor">↓ negatif</span> <span class="media">3 media</span> <span class="sumber">news.republika.co.id</span> <span>08:21 WIB</span></p>
+          <p class="alasan">Komoditas &amp; energi</p>
+          <p class="ringkas">BEIJING -- Kementerian Luar Negeri China meminta agar Amerika Serikat (AS) berhenti untuk menjadikan perdagangan termasuk ekspor cip canggih sebagai isu politik. Beijing juga menyikapi soal Presiden AS Donald Trump yang...</p>
+          <p class="juga"><span>juga di</span><a href="https://ekbis.sindonews.com/read/1787373/33/as-bikin-uu-perketat-ekspor-chip-ke-china-beijing-ancam-balas-lebih-gila-1798247524">ekbis.sindonews.com</a><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxOdDBVQWZnLWozVFl2Nkx6cnRzWHBabENmTEM3enhfdldWTmktaW5pWXVpX0FSWkVDUGRwNzJlRERHUWFyNzh3Q2lhUWdQc0N6WkN0eHM3bFY1aXpVU0c3U0VaSVBZQUVJbXFiYlJ1VVFIenpEWDVNUWlGMXVqUy1nLVZTc2FiR1hkNXM2RGVob0lVa3ZZazhz?oc=5">kabarbursa.com</a></p>
+        </div>
+        <img class="thumb" src="https://cdn.republika.co.id/uploads/images/detailnews/_261119144250-397.png" alt="" loading="lazy" decoding="async" width="208" height="208">
+      </article>
+      </div>
+    </section>
+    <section class="makro" id="makro">
+      <div class="judul-bagian"><h2>Makro &amp; Kebijakan</h2><small>BPS, BI, APBN, kurs, regulasi</small></div>
+      <article class="sorotan bergambar">
+        <div class="isi">
+          <h3><a href="https://www.cnbcindonesia.com/news/20261226053927-4-797267/mantan-gubernur-bank-sentral-ditahan-kejaksaan-diduga-korupsi-rp14-t">Mantan Gubernur Bank Sentral Ditahan Kejaksaan, Diduga Korupsi Rp14 T</a></h3>
+          <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="arah negatif" title="korupsi">↓ negatif</span> <span class="sumber">cnbcindonesia.com</span> <span>22:00 WIB</span></p>
+          <p class="alasan">Kebijakan moneter</p>
+          <p class="ringkas">Mantan Gubernur Bank Sentral ditangkap karena dugaan penyelewengan dana. Kasus ini menjadi salah satu berita populer CNBC Indonesia.</p>
+          
+        </div>
+        <img class="thumb" src="https://awsimages.detik.net.id/visual/2026/10/26/mantan-gubernur-bank-sentral-hungaria-gyorgy-matolcsy-tiba-dengan-mobil-polisi-di-markas-besar-kepolisian-di-budapest-hungaria-1793005206685_169.jpeg?w=1200&amp;q=90" alt="" loading="lazy" decoding="async" width="208" height="208">
+      </article>
+      <ol class="daftar">
+        <li>
+          <span class="nomor">02</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQb2d1UjhrSlY1Y2dRYnBhZzd1bUlTTW9KMHVVVEg5am9ZQ2hpc2NwTHcxcjB3bS1nVDJTLTYzeHNGY3AtRFV3ZThYZ0tGMDdqNGtOWjVjc1V5S0pTWnJ6MThkcUxiaXN3dXZwZFAzM091R0VDMk43TFZWZE40dlMtVThBQ3ctR0ZNMFRuWVdxWTdRWmRzYnpNVXU2ZmNyOGc?oc=5">Kedaulatan Ekonomi Diuji: Indonesia di Tengah Perang Dagang dan Tekanan Global</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="arah negatif" title="perang dagang">↓ negatif</span> <span class="sumber">gelumpai.id</span> <span>20:58 WIB</span></p>
+            <p class="alasan">Risiko global</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">03</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOanVSMElDNE9jbmVLSHlPTEFzei1KQjJrWFo0cVRSNldhZUViME5iVjQ0bGN4UlZkdUptem9DOFc2SjFKdE00MDVGaER5b3ZXeTNILTBwZzZJaXFZcEpQRWFQQzdWSks4M3ZpR25Pc2RYRF9lLUw1RlNja1dWN1BjRlVDb2lIeVRLWXNjM0N4cENCUTViTkc1OEl4ZXlZR0lmeVdRR3BYNm1OSFpzeVoybW9kZ1lsbnc0R216Q3hhR0JPWkkyaFI3VXNaZw?oc=5">50 Persen APBN Habis untuk Bayar Utang, Prof Sulfikar Amir Peringatkan Ancaman Ekonomi 2027</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="arah negatif" title="ancaman">↓ negatif</span> <span class="sumber">fajar.co.id</span> <span>18:58 WIB</span></p>
+            <p class="alasan">Fiskal &amp; pajak</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">04</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxOeWVtNUZYSTZSSW1vUXNYRGdvVDdkay1faXpyQWh6YlNnaTNINnJGQUZrMUZHelJfbmpZVkFneDdaRkVGX1ZhdVdlcmtnM0c4X3JlSU96VDBoOEM5RUUxeUk0c0I1RkNGcWdDdXh6aFNlaDd1YVAtTzRkWDBRZFRWeHRnajRITWw1LXpWdlpwQ2dXNEtyOUtiOUF5WXJ3YW9sNm54ZFNjRXBVUmlycXRnYkNJNllBNW5hTmk5alJYcmFKcDQ0RktIZUhOUERUQnIzcDBv?oc=5">Pemko Tanjungpinang Bidik Status Cagar Budaya Nasiona, Buka Peluang Dukungan APBN untuk Pengembangan Museum</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="arah positif" title="peluang">↑ positif</span> <span class="sumber">harianhaluankepri.com</span> <span>16:35 WIB</span></p>
+            <p class="alasan">Fiskal &amp; pajak</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">05</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBjRGVNdmVNanlLa3FCNTdRdkFQOFVNdl9udWd0YlNOWlVNTW9EclZOSDV3ZUV3Nzg3X21JaTZMSDliYURPcUtnZ3R1SWFXTUNfRENLTWlERHNsLUE5WW5YRjltMWlkM0VoUDJDdExUYmU1VW9l?oc=5">Rupiah Tertekan Defisit dan Risiko Inflasi Menjelang 2027</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="arah negatif" title="tertekan">↓ negatif</span> <span class="sumber">suaralandak.co.id</span> <span>15:28 WIB</span></p>
+            <p class="alasan">Data makro</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">06</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxObGNzRXpyci1HR0J3UWQtaE44STlOTlJZS0gyOEFJajRMR0wwZ0VfcG5XcVJ3TDNaNFBJSUF1OGRGZm1PdW5obzMtN0gxdXoyaHR3N0ZnV0dmY05Sd3loX3cxUTlUV25UZzdzcjBjS09WcW5YTmtyYkljS0hTSWpCYjJ4WjctMzI4WWY1QnpBX0NVenFUbzN0MXpoZDlabTBOSVNSRVRn?oc=5">Harga Pertalite 2027 Masih Dikaji, Pemerintah Pertimbangkan Daya Beli dan Beban APBN</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="sumber">dejabar.id</span> <span>14:52 WIB</span></p>
+            <p class="alasan">Fiskal &amp; pajak</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">07</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE1VSEFvRTZxYVdWRGNXWldJTXFsel9DR0I5MnlMTjNTU2NrUU9wSEF4NUxQT253M1dvWUZ4WDcxdDZoQWxsWjlOUlZTMEtUYXFUZmU1OUNQQy1jc0d3cVI5VGFB?oc=5">Apa Itu Defisit APBN? Batas 3% PDB dan Kenapa Pasar Peduli</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="sumber">pintu.co.id</span> <span>13:45 WIB</span></p>
+            <p class="alasan">Fiskal &amp; pajak</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">08</span>
+          <div>
+            <h3><a href="https://www.bloombergtechnoz.com/detail-news/131660/perang-iran-gubernur-baru-the-fed-hingga-rekor-ipo-warnai-2026">Perang Iran, Gubernur Baru The Fed, hingga Rekor IPO Warnai 2026</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="arah positif" title="ipo">↑ positif</span> <span class="sumber">bloombergtechnoz.com</span> <span>11:05 WIB</span></p>
+            <p class="alasan">Kebijakan moneter</p>
+            <p class="ringkas">Perang yang melibatkan Amerika Serikat (AS), Israel, dan Iran mengguncang Timur Tengah, mengganggu jalur perdagangan energi dunia.</p>
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">09</span>
+          <div>
+            <h3><a href="https://ekbis.sindonews.com/read/1787391/33/harta-elon-musk-tembus-rp17134-triliun-enam-kali-lipat-pendapatan-apbn-ri-1798254727">Harta Elon Musk Tembus Rp17.134 Triliun, Enam Kali Lipat Pendapatan APBN RI</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="sumber">ekbis.sindonews.com</span> <span>10:28 WIB</span></p>
+            <p class="alasan">Fiskal &amp; pajak</p>
+            <p class="ringkas">Kekayaan pendiri SpaceX Elon Musk mencapai USD930 miliar atau setara Rp17.134 triliun pada akhir 2026, menjadikannya orang terkaya di dunia dengan pertumbuhan kekayaan terbesar sepanjang tahun.</p>
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">10</span>
+          <div>
+            <h3><a href="https://www.liputan6.com/bisnis/read/8360227/bank-sentral-diprediksi-borong-emas-hingga-700-ton-pada-2027">Bank Sentral Diprediksi Borong Emas hingga 700 Ton pada 2027</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="sumber">liputan6.com</span> <span>08:22 WIB</span></p>
+            <p class="alasan">Kebijakan moneter</p>
+            <p class="ringkas">Harga emas. (Ilustrasi by AI)</p>
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">11</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQMTBhRjFoMEc2dGtNWWFRSGR3YzlLSzRCS05VX2daN1FlRV9hczdEZU8wS1lTV3E2MVMwVkZqX0pNREttU3NBWS1FMkpTOWpNWWl3RnA1dm85OWRidV9SZWRJcHpjMHotaDhYUjdwTVlRU1Y1ZzdRX0RqbUp4TGtJeE1naVZwQU0?oc=5">Tarif PPN untuk banyak barang dan jasa akan segera kembali ke 10%.</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="sumber">vietnam.vn</span> <span>07:55 WIB</span></p>
+            <p class="alasan">Fiskal &amp; pajak</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">12</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxOaFRSejVyT0pESlU4MlZlXzVWMjV4ZU5JbnpiSXlUZ2ROY283MUVpMXB1QkQ4ZDRDNk5TNlNtNkhYY2pybWdLalgwV3JZSlFLVllVR0ZiX2hJZFREMU1lajlnOXFoZC1WZjRMNkxmZE9Ra0FlV3FzS0p2UXlnR2haVUFoUlVGTmtUUk55eTFIVDJWai1COW1fVldKWFB2XzA4NV8yWEFVT0NBNWF2TTlmVEJwRDZMOEtGc21GYVZpY1lJd1YzMXp3cg?oc=5">Etos Politica: Tertibkan Kuota Pertalite Hemat Rp50,88 Triliun, Kenaikan Harga Justru Bikin APBN Tekor</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="arah positif" title="harga kenaikan">↑ positif</span> <span class="sumber">beritasulsel.com</span> <span>07:22 WIB</span></p>
+            <p class="alasan">Fiskal &amp; pajak</p>
+            
+            
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="pajak" id="pajak">
+      <div class="judul-bagian"><h2>Perpajakan</h2><small>DJP, Coretax, PPN/PPh, bea cukai, aturan baru</small></div>
+      <article class="sorotan">
+        <div class="isi">
+          <h3><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQa2taVFplQW5jeERJSlVudlpDZ2RMSkxxYWR6VmFsYXlNQU9ZcGs5WFVlUUZYbVFWQndubkstaUZTMFMxNlEwdGo2TGpyVTRRaTdrZ3FSSE9NQWJuLXMwVWJLUjFBNm9HX2stQW81U3ZDSzFjZkdNU1VaWVhGaFdIS2xDQi1MWHAwVFJGOG1R?oc=5">Kemenkeu Pungut Bea Masuk Antidumping 4,87 Persen untuk Baja China, Industri Lokal Dapat Perlindungan</a></h3>
+          <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="arah negatif" title="bea masuk">↓ negatif</span> <span class="sumber">jurnalpatrolinews.co.id</span> <span>15:21 WIB</span></p>
+          <p class="alasan">Fiskal &amp; pajak</p>
+          
+          
+        </div>
+        
+      </article>
+      <ol class="daftar">
+        <li>
+          <span class="nomor">02</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNRTA5TUR6OFFZYXJ4RmFzZTNWazRQWEZyNmY0TktBUW1ObXRxekVmc1hlZzdxTGJPZW9WaURQekRlRldVNF9hVzBtbzJEajBhY3lSelZFUUUtYTM0VmVBeHMwbThUYS1nb3dxVGhnMldrYlc2ZGQ1NXBWUHlYcnBibEJXMF81VWthWF82WlVIWWRvbzNkS0dna2JKbDFtcC1tanp2MkNIejVfbHF3RDNGU05HV0FFdw?oc=5">APBN Ditopang Pajak, Pakar Ekonomi Syariah Ingatkan Prinsip Keadilan dan Kesejahteraan Rakyat</a></h3>
+            <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="sumber">suaraislam.id</span> <span>06:31 WIB</span></p>
+            <p class="alasan">Fiskal &amp; pajak</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">03</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9pY21SZTVCX0VWSGJQeTEyRmNtUHZfSkpfZ1IwazJiQ1pEWGJsZ1Qzc0RSdXFqY3lvV2dzWGxQUGl2Uk5zRk54azhxQ2EzYUJzZG1CdjJPVUFBQ1NkcEJKUEQ3MGVqZw?oc=5">#tag pajak kelas menengah</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">web.lintaslampung.com</span> <span>03:30 WIB</span></p>
+            <p class="alasan">Regulasi</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPODMyZzhibWhZRHdFTUlFX0lqRm1ZMkxBQWp3VldTUjdnMmUxYmJJZGVMa01RSlQ5WW5LcndlZEVlOUFTd29MbWdnRFFIcGVXbmUtdW1FOFJJUHB1eVZ5Sjg1dDlfZlh4ZVd5QlN1dGtfSjlBa1prLS1JRVJRUWFHTVVHR1B4THNBWjY2LTFCNW1BQ1JTOWg0YXhrMTE?oc=5">jurnas.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">04</span>
+          <div>
+            <h3><a href="https://keuangan.kontan.co.id/news/acc-cermati-dampak-kebijakan-pajak-terhadap-pembiayaan-kendaraan-listrik-pada-2027">ACC Cermati Dampak Kebijakan Pajak terhadap Pembiayaan Kendaraan Listrik pada 2027</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">keuangan.kontan.co.id</span> <span>20:53 WIB</span></p>
+            <p class="alasan">Regulasi</p>
+            <p class="ringkas">Astra Credit Companies (ACC) mencermati dampak kebijakan pajak terhadap pembiayaan kendaraan listrik pada 2027.</p>
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9SOWdudlByVGp3NHhTRDhRamp3LUt4QlV3Z1VfbHI5NkJaMUM2WU1oWG5INWpsSjdEX19YRVpmX1B4SlZlampxLURGbGc5MFg2cU5XVE52WldtRFpiV3JmY09YRml0Zw?oc=5">id.tradingview.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">05</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ONVNjWHNmVjV0cy1Qd0ZVS2kyeVEycHFUbDZOWWVSQ3FtVG04U1VmTV9HS0F6X2FPY2JockVvcmNoUDB3TXp3eEZfSEk1ZDNWQTdFZTZBaUFVeFQ2MjcyNGhtNm9JQQ?oc=5">15 Negara dengan Sistem Pajak Individu Terbaik, Estonia Paling Kompetitif</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">id.tradingview.com</span> <span>07:30 WIB</span></p>
+            <p class="alasan">Regulasi</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQUjRPVkk4Nl9DcUxxTUIzUG1KdmdNV0RjdkhlSU01bDdKVEN4WXBfMjZVTTdpYXBXV3V4Y1RMdFA0NFc1MTRUWVZDemJrVFd2Y0xmblg3R2NVYmYyWGVoYTU2Z2FoQ3FRUWxVNXI0UFVjZDk1YkxZRVBUVjFpeTFyVWlsVy1aVmp1NFFwRm1sU3Y5S2FqWWU0eHhKN1VqVUU4R2xNOUo5UHhsVHFJSEtqU1hB0gGkAUFVX3lxTE1kV1hraEN0bGtwa3QwckJIZldfblJXaktLZEZoSnJBaUV4V3pCSFlOdG1xZXc2RDhqaVhsNHBmOFJHSTJjek8xTXlzM2Q3bG1fV2tzcFdsX0lETVdubDBhMndHa0MzOGl1Ym5UcktEWjJuVmhzajRSeEhrcnIxOU9feDM3Ull4RzRNVTZybmJOYm5GVkZZbnVpRzg1UzZ4ajFJeU1C?oc=5">internasional.kontan.co.id</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">06</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE4xN3dlQ2NPWTB5dS1DTElVRUpPQlY5bDY3Vm00Tzg0UEtuT09LeHdtWkZwTnNSTmhIaWxTbV90NlhYUzYwMTZrNDMySXhENFVrd1lhMVBlVTMyUnBsSjhmTnVn?oc=5">Bukti Potong PPh 21 Coretax: Cara Unduh BPA1 dan Lapor SPT</a></h3>
+            <p class="meta"><span class="sumber">pintu.co.id</span> <span>00:42 WIB</span></p>
+            <p class="alasan">Coretax &amp; layanan</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">07</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxOVFZhZ2JIQ2FJQmJ0QWR0dm5MbzhMcmc4SnlyRm1jLVljb0M2Q0FMeV9LTWVieF8wOVJYLWd0Qy1HZFVEcjlfMEJnUjVRbWhnbHZQaW95TWlfM1BmY2tXUVpZQVVKai14cjdFUy1CdmpqTlEteUpsbUFzS1hxZ0pmX2pmTVQ5WG9pN2tMR2I3aXNBdXQzQzBDeXdhYW1GUF9Xdy1CYVRPQU5STm5lcmp1RjVPcWFFUXZ2RDdpRzVNTTB3NWtrTW9WckJBbGt5TVY0TkN6NzZB?oc=5">Fasilitas Pajak Tembus Rp523,6 Triliun, Amin Ak Desak Pemerintah Berani Kejar Pajak Orang Superkaya!</a></h3>
+            <p class="meta"><span class="sumber">owrite.id</span> <span>23:57 WIB</span></p>
+            <p class="alasan">Tarif &amp; insentif</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">08</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSjRxTFpOSmFjMENjdW9QZ09LcjRSNkNidjQ2OWRNYkZZd0FoSWpSU3VTNFo0MU4xVXhzUmZSbFhsSTZ6aERXbU1udDhmbVRTdzJKbEdCOEUxU3JPM2JtOE5LV19xTTBfT2dNNmpFRjlOSmlqX0hzYTZGWXVPbk1RTGR2R2gyRmJGZVdmSmozVjhoYjljSE9rYzZCUlFDM1VIZVI4MnNVbm1lSEZUeFd2NXAtcmxYZlNXT254ZV9pNFdiWVpQYm55U3g2aGh6VkxralVZTVNKanVpdw?oc=5">Mahasiswa UNS Gandeng Bea Cukai Surakarta Kembangkan Kompetensi Adaptif</a></h3>
+            <p class="meta"><span class="sumber">kompasiana.com</span> <span>20:18 WIB</span></p>
+            <p class="alasan">Kepabeanan &amp; cukai</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">09</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNR1F4M0twcTB2NXVyeXJjSUt4eXBZbU1sZVVFeHJTM3lBYkUzd3ZaOTNCbnd0TTBLaFZLSFNibW1zakpBUks0cTJVTXZCMmhra2tDNTBQWVNpWEJ5eEhNbGVSZVZqUlp0c2stbUxJUjBMQ3lyMnA2bXlnM0d3Ukt5d2JJRFdzX25ydlhzeDA5YUdfZ2l3QUpxSXlJYnlJVWZBMVRUOWsydTBlR2VSTlBjVmp2RUdFSkJVOUFyRzlpOA?oc=5">Penumpang Asing ke Bali Melonjak 25%! Bea Cukai Ngurah Rai Perketat Pengawasan</a></h3>
+            <p class="meta"><span class="sumber">beritasatu.com</span> <span>16:40 WIB</span></p>
+            <p class="alasan">Kepabeanan &amp; cukai</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">10</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxNWUFYMm5aUWNKZ2VMbnJPYXptTjlWdXUzMnQ2dkxoUHNJdC1uY1h6ckNHdUZ3YUQ1QkFOd3I3eUNjTE5Ya1VXNWExS3g2QnU4N3NDdFVsUENQRmkzYVpMZ1RiNkh3VVZ3RmowY19JVHVVTjg5YkZEQV9vZnM5NFZKYXBpRG81NmE0NG9MSzBVSnppYU9pSUdQcVZ2NG81TEFRQ21YZmZJTkhYV3Y2TXZfM0ZB?oc=5">Pembelian Kendaraan di Cimahi Melambat, Dampaknya Terasa ke Penerimaan Pajak</a></h3>
+            <p class="meta"><span class="sumber">satumedia.id</span> <span>15:37 WIB</span></p>
+            <p class="alasan">Penerimaan &amp; target</p>
+            
+            
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="pasar" id="pasar">
+      <div class="judul-bagian"><h2>Pasar &amp; Emiten</h2><small>IHSG, aksi korporasi, laporan keuangan</small></div>
+      <article class="sorotan">
+        <div class="isi">
+          <h3><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUFNEUC1KZUtjT1dURWd4dDFXbWtaeVJvUGVmZWdsWUxWWnNCdDlaSEpDRGlBdmg1bHMtNldvcHhfODluY1p3XzhUYVczZ2k5c0VPWjBCRFFFMHoyR3JmTl92QjJWampYNUtrSXpoazEtZHhIU0ZkbHhKZERXeVVyNmhrRE9PSlJL?oc=5">BI Rate 2027 Memanas, Ini Sinyal Penting bagi Rupiah Anda</a></h3>
+          <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="arah negatif" title="memanas">↓ negatif</span> <span class="sumber">bisnismarket.com</span> <span>13:37 WIB</span></p>
+          <p class="alasan">Kebijakan moneter</p>
+          
+          
+        </div>
+        
+      </article>
+      <ol class="daftar">
+        <li>
+          <span class="nomor">02</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zYk5NRWVxeEFkUW96ZzZkYzMzTzROcm5JUVRfd2JiVldwdExKT3BseW1VSG54Zkk4MlVId2xKQjBhdS1UbVZxd2F2U1Z6OUNpWi1keXNJclg4WTJKeG10Rg?oc=5">7 Emiten Membagikan Dividen dengan Yield hingga 11,43 Persen</a></h3>
+            <p class="meta"><span class="media">3 media</span> <span class="sumber">cwibc.co.id</span> <span>20:48 WIB</span></p>
+            <p class="alasan">Aksi korporasi</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1iZlI1clBGemJhR3NlejRXMFlTUkY1RW5wZDRYejdxU0hRVk5sUFo1OUFkWVJSR003d2xfWEdoWmhwck9ZVTZWWUNYSUpVZlZsQTJXTWp2bm9QRFFpeXJJSXBvT3hTZ2ZCTE9xeW9LZ08?oc=5">beritajejaring.co.id</a><a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE8tQUZlamtjZjZRQmp6bTZVRHhXS2IzTWpVQ0plZzF0ZE11ckJQaVZ6cndidDNtWDA3ZENfNVBUalh5RnFxMUNjZTI2Y0R0Sm1HQ1pkSkZSaUxNS2VWMTdJWUlEaDQ?oc=5">limapagi.id</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">03</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNbzJnUXNSRjNxeTRWSzlzblFUZ3cxeFItT2FCRlpGdkUxMklpMzdoMmEzQ1pORzhPQjkxZWVmNGVQc3F1NnB4QV9yUXB1WVJWQjh6T0RYOGtaQnh2Qk9hVVZGMjA5bDcyUXFfWTI0bFpycmd1SVpxTENGOUwwUHVDUGs1THE1c3dL?oc=5">Emiten Sawit TP Rachmat Dirikan Anak Usaha Baru</a></h3>
+            <p class="meta"><span class="media">3 media</span> <span class="sumber">investor.id</span> <span>15:10 WIB</span></p>
+            <p class="alasan">Aksi korporasi</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOT3JtUEQ0bEVJVlp2WEs1MF9uMno3YlBYdmtGMWgwdFZmNFZtcW5pSy1OdGVSV216V3JJN2dOLVVacjlxcWZkTXlLeDQ3STZYRzhTczBHQzRaQlFrN1hKRFh3UVlPMGxwLWpoNnNMNTVKTFp0MjRBSy02YkhvR0Y1Y3EzVVhFUHJNa1RQUEJwa1NSZkh2NTN3R0s0RUF3YktnQjEwX2d0Q2xtV3ZjYWxj?oc=5">market.bisnis.com</a><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNV1VkWHgtbWszQWhCM25BLS03WDZ4UnJBSnd3QXc4aDk3b2RJbi0zbmNTb21zNTdfYktnd3RocWE2c3NUSkhKdG1LRVJ2QW1qaTNqRFlwOGc5c3A1RVVodVBiajRicFVrTkw5ZGJsZVRzZ1drbWx5cUpRRlJFWDgtdEhVNlpfUUpPbUlB?oc=5">mediasultra.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">04</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxQZWNtSkNLRmhZZVFoandrWjQyTjlja191WE05S29uRUJyMThEWTVVUnJuendza1ZkS2lOR2FoQTdEOUtOS0NYSUotUGxFbzFvck83SzgteFBVSjRYZnZXZkJSZmpvMGk4b0h1d0ZWMTIxVkJhMl9IZGZSTkhjQy1INg?oc=5">Sorotan Beralih ke Perusahaan Tomy Winata</a></h3>
+            <p class="meta"><span class="media">3 media</span> <span class="sumber">investor.id</span> <span>12:00 WIB</span></p>
+            <p class="alasan">Liputan meluas</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQWmU1QXM4azJiSXJOUkpFU0d6RHpSSnEtME5XQmZNMUdTN0hyWnJxRmx4cWRVTW5xX2ZOblFzMUJheXI2empMYlVrSVNBMWUwd0VNOVAwLTBOUzgtMUJHdFdKMFUtRTZ6WWZpdDZIckJ0dkxrb1ZWdFVJdmlVMEZfOTR5RjJPY0lzdDJPWFR5Y3ZIUG1FMzROX25STlhyd1JuaV9nbGxwVXo4N0VZSzBF?oc=5">inforiau.co</a><a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxOdHYycGZtbGJLeld6dWRZNjgwcmt3S2ZRazB4Z25aVDlOY1czRFJ1NDFqMVZLQy1QNDg4a3VoY2hjQ1U5emxvU3k3QW96aUdyVW5WM1dqMEE1R3dPUnhSblBGaTh0ZGNndlhtMWllNDIxZm5aTDNrVG10TS1oekowZkRoWWZ1dw?oc=5">journalarta.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">05</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxQYVk4UG51aXE4aFpDdFBrS1JObTBlMkhnclBBTldaQWp6YndLRjdqSmw2Y015OUV0VkFoZ0o0bVc3VS1SOTdkbzhSMmRiLUhDQzk3UnVqX2xOekZ0LWI1T2h0SVl1RGZ4ZzVqdlZudG55OVlRQzh2aXhmQ2Z5SHNpSS1peGxCZGljX2hjTUFJVW9NQl93YnFQcEdCcHYxMHNWNFRiRWZ1dzJuN09idVNveS1TMUxNUUpqd2FLWDhJQnVDOTMwT2VIV2pzLU9DLWdfX0pQV0RIXzU?oc=5">Cek 7 Saham Cum Date Pekan Terakhir Desember 2026, Ada BBRI dan BMRI</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">money.kompas.com</span> <span>20:44 WIB</span></p>
+            <p class="alasan">Liputan meluas</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxPNUdPREo3VGpZa2c3SHVSNklLcGVMRy02MVV5VEtmV2RhQ2MtaHp5ckhzVVh6bU1mSFJtTl9QR0F1NW1WSHVCZzcweWhKQVJfbXc0cnczUWRDc2tnUU1EQlQ0SVRVNUltcTM2dFpSMW5SRlpfWkxWXzduZ0ZILW5vSFMxRHEtUS1rbm1yNFlPcXhHYjRHWVVjVE13?oc=5">gadget.qoo10.co.id</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">06</span>
+          <div>
+            <h3><a href="https://www.cnbcindonesia.com/news/20261226080330-4-797283/gebrakan-bahlil-di-awal-tahun-pangkas-produksi-batu-bara-nikel-ri">Gebrakan Bahlil di Awal Tahun: Pangkas Produksi Batu Bara-Nikel RI</a></h3>
+            <p class="meta"><span class="arah negatif" title="produksi pangkas">↓ negatif</span> <span class="media">2 media</span> <span class="sumber">cnbcindonesia.com</span> <span>20:00 WIB</span></p>
+            <p class="alasan">Sektor &amp; industri</p>
+            <p class="ringkas">Menko Hilirisasi dan Energi sekaligus Menteri ESDM Bahlil Lahadalia punya gebrakan baru di awal tahun 2026</p>
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbUE2Q1JTQml4cFgtYkRrZ2ZXZS1tamVlVzdDZ0MtQTloTmNHLW5LZTFLbUZMWXF2alphQk5Zcl9JcmhDbFJMSi0yRUxsZHFNNWpaaW1OaVNjcl9mdUpQVDRhMkdYYjJQZXZlSTdPUUJkaG5kRy04UmhJeVlOTWJKMHNZLTFZNjZBLXdfeHRVY2FkSHNUVUIzLXZPdXplZnMtcmIxSjI4UFFGMlk?oc=5">market.bisnis.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">07</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5Id2I0aUVLQklKZUtsWFpBdXBhNkY0dXJZVmdRajk4a05sN0ZrRkVIbi1PTGhVNUhfMEl3ZmloTkZsbS1UYUNmcHZKVWJNM0FhdGdiN0NjVWdnQW5SRVlFMGNTanFKOVg5aWFHbk9vSmo?oc=5">Sucor Sekuritas Diversifikasi Bisnis Saat Transaksi Saham Lesu</a></h3>
+            <p class="meta"><span class="arah negatif" title="saham lesu">↓ negatif</span> <span class="media">2 media</span> <span class="sumber">centralbatam.co.id</span> <span>19:35 WIB</span></p>
+            <p class="alasan">Liputan meluas</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTFA2WHF3anZ3X1RmOHJRWmNFYW92TXppeHBtRDhkOURUYWM0bGs2dlItNWNNTlVDdGtTNVI0YjZxZE1hcTBBUW1sTEpaOTl6VGRJdHpFVkNjT3pHX2lFTEJYa045MnFYbkpVaGtULUNoMGVsa1U?oc=5">beritajejaring.co.id</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">08</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE5XSm5EcWlhLUZjMGRMRVJVZnhrTlB6OWJlVVgxT0FRdXZzODk4cEFOYXQ4YWFEbXg2MVBEdUFWMWg4ME02SWx0bnd2YjZQV1N0c3FuNXozWnItRTJx?oc=5">Investor Asing Lepas 10 Saham Ini Senilai Rp358,92 Miliar</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">cwibc.co.id</span> <span>10:08 WIB</span></p>
+            <p class="alasan">Liputan meluas</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE1NV085Sy1WSU5vT1RFNXdvWEdheXBteE9keWVLVGZ4aUJIV25jS2s2OVpBYUIyMF9pZFJHRDFPT2VNSWhId3RYV05wWDYyQmJ2Z3lxeC1MWGt4MVE0cjRmWTZNN2tkbURTZlpreU9tUQ?oc=5">centralbatam.co.id</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">09</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxQR2N3aU1ETEdQMDJmRFR6RXR5NUI1V2p6bHExT0dKZXB2TkN4V3Y0TmdDeGFjQ0F0Q25vamMyaTdKT01leGxGUmtudjNGdHAyVUwxeklLcmYwQ3pEY2NuWU5lNUxvc19TM0oxcW8wdEx5RVEtVnU3TUY4UnpqcmpHQW9JVXYyVXNnU1E4RFNqRHZEYkE1NHo2Yk9fUlIxS0JMbXMtay1mVWN3Ukxkek4zaEVCWDBtcG1qVy05U2ZyTTVQbjg?oc=5">Emiten Sawit Bersiap Dampak Pungutan Ekspor Satu Pintu Mulai Januari 2027</a></h3>
+            <p class="meta"><span class="sumber">market.bisnis.com</span> <span>03:00 WIB</span></p>
+            <p class="alasan">Aksi korporasi</p>
+            
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">10</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbGhYMFV0dmg2WWY4MDNuMEN4T29zcW9Tc3pONVlRZ242UmxtdFkxM2YxMllkSXN4UmQtM1p3N0RPVWh6LXF0b0RNSVJHTVZsTWtCMHEwSHNmcTZkb1ZZZEgzZWZKYWpyUnE1anpOR0lhdWw3N3VxX2pVZWhIWF92RVU4SlBydFViNnBTR2pLbE1Ld01sdlVWa1llRGtQVEZMdVdVV1BjMC1wMGtTbS1Va2VLMDhrUU8yQ29oS0h0TnFQLTDSAcgBQVVfeXFMUFZyT1VHVjduaU11Vi1CdTFUbDlSNzFiMF85b3VKWG80Y1ZjN0p1UE1QT3lMcUJOdnlWMkNqcnhDZjJtQlZCSDBpcXF4eHdmaVdKS1QwUDQtbUhMU3p2bW1XdExBem5BcVlEbUtlWlRhaC1NLURtQjRjTnRpTEtpUm1wQ2RvT2JReE5yWUpCMnRCRVR0QmJwRGJkSFE1MEdRWHJFTUR2MjdqVThVdlVhTXNvQ3NmVkQxVlBzN2RsQk4xZTVJY2FYODE?oc=5">IPO Makin Sepi, Begini Kondisi Pasar Modal Indonesia Tahun 2026</a></h3>
+            <p class="meta"><span class="arah positif" title="ipo">↑ positif</span> <span class="sumber">idntimes.com</span> <span>22:34 WIB</span></p>
+            <p class="alasan">Aksi korporasi</p>
+            
+            
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="politik" id="politik">
+      <div class="judul-bagian"><h2>Politik &amp; Sosial</h2><small>yang berpotensi menggerakkan pasar</small></div>
+      <article class="sorotan bergambar">
+        <div class="isi">
+          <h3><a href="https://www.cnnindonesia.com/nasional/20261226181127-25-1443194/bgn-tindak-lanjuti-kasus-315-dapur-sppg-yang-dibangun-pakai-apbn-2025">BGN Tindak Lanjuti Kasus 315 Dapur SPPG yang Dibangun Pakai APBN 2025</a></h3>
+          <p class="meta"><span class="tinggi">dampak tinggi</span> <span class="sumber">cnnindonesia.com</span> <span>18:49 WIB</span></p>
+          <p class="alasan">Fiskal &amp; pajak</p>
+          <p class="ringkas">Penyelesaian ditempuh berdasarkan hasil verifikasi, rekomendasi BPKP, serta pendapat hukum Jaksa Pengacara Negara pada Jamdatun.</p>
+          
+        </div>
+        <img class="thumb" src="https://akcdn.detik.net.id/visual/2026/10/18/sppg-prasmanan-di-pejaten-1792317462696_169.jpeg?w=360&amp;q=90" alt="" loading="lazy" decoding="async" width="208" height="208">
+      </article>
+      <ol class="daftar">
+        <li>
+          <span class="nomor">02</span>
+          <div>
+            <h3><a href="https://news.detik.com/berita/d-8814117/longsor-pandan-view-puluhan-kendaraan-tertimbun-belum-bisa-dievakuasi">Longsor Pandan View, Puluhan Kendaraan Tertimbun Belum Bisa Dievakuasi</a></h3>
+            <p class="meta"><span class="media">3 media</span> <span class="sumber">news.detik.com</span> <span>07:39 WIB</span></p>
+            <p class="alasan">Liputan meluas</p>
+            <p class="ringkas">Longsor di Pandan View, Sumbar, memutus aliran listrik dan menimbun 25 kendaraan. BPBD masih menunggu alat berat dan stabilitas tanah untuk evakuasi.</p>
+            <p class="juga"><span>juga di</span><a href="https://www.cnbcindonesia.com/news/20261226141042-7-797325/penampakan-mobil-tertimbun-longsor-di-kawasan-pandan-view-sumbar">cnbcindonesia.com</a><a href="https://www.cnnindonesia.com/nasional/20261226154526-24-1443138/detik-detik-longsor-di-wisata-pandan-view-mandeh-sumbar">cnnindonesia.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">03</span>
+          <div>
+            <h3><a href="https://www.cnnindonesia.com/nasional/20261226161306-20-1443145/tarif-transjakarta-jadi-rp5000-per-3-jam-mulai-2-januari-2027">Tarif Transjakarta Jadi Rp5.000 per 3 Jam Mulai 2 Januari 2027</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">cnnindonesia.com</span> <span>16:35 WIB</span></p>
+            <p class="alasan">Liputan meluas</p>
+            <p class="ringkas">Pemprov DKI Jakarta akan terapkan tarif baru Transjakarta Rp 5.000 mulai 2 Januari 2027. Penumpang bisa berpindah layanan dalam 3 jam tanpa biaya tambahan.</p>
+            <p class="juga"><span>juga di</span><a href="https://www.cnbcindonesia.com/news/20261226154451-4-797342/tarif-transjakarta-jadi-rp-5000-per-3-jam-berlaku-2-januari-2027">cnbcindonesia.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">04</span>
+          <div>
+            <h3><a href="https://news.republika.co.id/berita/tqmh698730000/gempa-magnitudo-59-guncang-tolitoli-sulawesi-tengah-dini-hari">Gempa Magnitudo 5,9 Guncang Toli-Toli, Sulawesi Tengah Dini Hari</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">news.republika.co.id</span> <span>05:30 WIB</span></p>
+            <p class="alasan">Liputan meluas</p>
+            <p class="ringkas">Gempa bumi berkekuatan magnitudo 5,9 mengguncang wilayah Kabupaten Toli-Toli, Sulawesi Tengah, pada Sabtu (dini hari). Badan Meteorologi, Klimatologi, dan Geofisika (BMKG) melaporkan kejadian tersebut terjadi tepat...</p>
+            <p class="juga"><span>juga di</span><a href="https://www.antaranews.com/berita/5937671/gempa-magnitudo-59-landa-wilayah-toli-toli-sulawesi-tengah">antaranews.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">05</span>
+          <div>
+            <h3><a href="https://www.cnnindonesia.com/nasional/20261226195752-20-1443207/sby-tegaskan-tni-polri-abdi-rakyat-jangan-ada-parcok-partai-ijo">SBY Tegaskan TNI-Polri Abdi Rakyat: Jangan Ada Parcok, Partai Ijo</a></h3>
+            <p class="meta"><span class="sumber">cnnindonesia.com</span> <span>20:10 WIB</span></p>
+            
+            <p class="ringkas">Presiden ke-6 RI Susilo Bambang Yudhoyono meminta TNI dan Polri tidak tergoda kekuasaan.</p>
+            
+          </div>
+        </li>
+        <li>
+          <span class="nomor">06</span>
+          <div>
+            <h3><a href="https://www.cnnindonesia.com/nasional/20261226190517-20-1443201/sby-ingatkan-bahaya-praktik-demokrasi-semu">SBY Ingatkan Bahaya Praktik Demokrasi Semu</a></h3>
+            <p class="meta"><span class="sumber">cnnindonesia.com</span> <span>19:30 WIB</span></p>
+            
+            <p class="ringkas">Presiden ke-6 RI Susilo Bambang Yudhoyono mengingatkan bahaya akan praktik demokrasi semu.</p>
+            
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="global" id="global">
+      <div class="judul-bagian"><h2>Global</h2><small>The Fed, komoditas, geopolitik</small></div>
+      <article class="sorotan">
+        <div class="isi">
+          <h3><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPcC1WVnNjZjV0eEpJTUJfdkNqX3RaZnlWbF92ZjVzc1BCVFZra2drZkNKNklPaEt0LTZLb0RfdkxiZzRpVmZLS3pXc1d0Q2FSbXdIek5LQVlpRVBnVzE5dnNwX2Z1SjAzUksyd0wyc2IxbVAycVVLREFkeW9wbExiWFhPbUlyNFV1RjN5TlFDV1ZiYnZXbHNQQXppZHFDZ2J6dXJDRElOT0x0T2Nmd1ZabDZBdHN2VUo5ZHdHaEhDQnY5SzZGdjhj?oc=5" hreflang="en">Ledakan berlian yang dihasilkan di laboratorium di Tiongkok, menurunnya permintaan menekan industri global</a></h3>
+          <p class="meta"><span class="media">3 media</span> <span class="sumber">reuters.com</span> <span>08:13 WIB</span> <span class="terjemah" title="China&#x27;s lab-grown diamond boom, fading demand squeeze global industry">diterjemahkan</span></p>
+          <p class="alasan">Liputan meluas</p>
+          
+          <p class="juga"><span>juga di</span><a href="https://www.investing.com/news/stock-market-news/chinas-labgrown-diamond-boom-fading-demand-squeeze-global-industry-5104127">investing.com</a><a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE1XRjNVbXlFdWNQZ2QzSk9PRVRPb1Q1QzNfVUhJQW8ydGF3SExRNjhoTVhzU3FmY3EzMExONWt4NEYtajRLbGRFSGd6aHdDVVJsSFZJNUpvQlNiaXpVNEVocnFyNUdkTnNHWTJVOWU4OTYwWmpydHFJb2l1S1E4dw?oc=5">mobile.reuters.com</a></p>
+        </div>
+        
+      </article>
+      <ol class="daftar">
+        <li>
+          <span class="nomor">02</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOTVZPdlpqOEhIWTVOcWEtaGw1SmxFSlBjeEtHZFctNUdETGdiVkJMaF9HTWlnMnBPeGNyNWhkWXhBeTVjNFJkdmZXY1hOQ0kxZEdidEJlaGZmWTV2NHlyRjBqWEY5RTAxT3ViNkdyWXA3TEw1M1kyZWprM0pGRnBhTlU3S09RbWpDalVBZW8zR0FKY0sxUC1waU5pOUlPNHg2OV95RUoxNHpUSEFWbHc?oc=5" hreflang="en">Militer Israel mengatakan serangan itu mengenai kepala staf Hizbullah</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">reuters.com</span> <span>04:26 WIB</span> <span class="terjemah" title="Israeli military says it struck Hezbollah&#x27;s chief of staff">diterjemahkan</span></p>
+            <p class="alasan">Liputan meluas</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://www.aljazeera.com/video/newsfeed/2026/12/26/israel-says-it-targeted-hezbollahs-chief-of-staff-in-lebanon?traffic_source=rss">aljazeera.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">03</span>
+          <div>
+            <h3><a href="https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html" hreflang="en">Kapal perang Angkatan Laut AS terlihat di lepas pantai Kuba ketika kekhawatiran akan serangan meningkat</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">cnbc.com</span> <span>04:04 WIB</span> <span class="terjemah" title="U.S. Navy warship spotted off Cuba as fears of a strike grow">diterjemahkan</span></p>
+            <p class="alasan">Liputan meluas</p>
+            <p class="ringkas">Penumpang kapal pesiar melihat sebuah kapal Angkatan Laut AS di lepas pantai Kuba pada Malam Natal ketika para pejabat AS mempertimbangkan kemungkinan opsi militer.</p>
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQlVwTUh2Q0dnOWkzeGJsZUxUV3lKam93UVFMUGpMT1RaMjJSb2xFbjF2NUotS0hiWU5lQ0JieUlGR1dJNXp2bTJ6LWV5SVBXRnBTblhDUXI5cWRjczlLVWpUemFwZ3M4c1dkVDZLNngzQlFaRWtMSDZQaUFYbE1IN1lCYUNBS1ZUTmZlN0d2Yk1qNnJIZjRHamtSMlc1SzdaNkY4d0ljeUcyQQ?oc=5">reuters.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">04</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxQaVpQLTc1TWdycWdoWmRhZm9rSVBvYTFaU2hrS1VwRkdUSUZnSnI0UU1vV2ZiS1hXTU54YWJGZFVuTUNlaWlEdXVYSjJ6bXpYUGVVNHM3dUxiVnZsU3o2aGpmZ3VYVzliQ002Z0o1SHNWQ3pwdmcwZENaMU1kaWM1N0lYZE9iTDZqM0xZc1BoX1BVdWx5Nm1fcHdkRUhnRmxPOUdZUG4td1AzS29pemFNQWFoTklpamllQURFMl9nSVBvM0NJSUUtT014Ukg?oc=5" hreflang="en">Rogers dari Kanada mengatakan insiden dunia maya menimpa sejumlah pelanggan internet dan TV; data diakses</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">reuters.com</span> <span>01:10 WIB</span> <span class="terjemah" title="Canada&#x27;s Rogers says cyber incident hit some internet, TV customers; data accessed">diterjemahkan</span></p>
+            <p class="alasan">Liputan meluas</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://www.investing.com/news/stock-market-news/canadas-rogers-communications-says-cyber-incident-hit-some-internet-tv-customers-5104164">investing.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">05</span>
+          <div>
+            <h3><a href="https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies?traffic_source=rss" hreflang="en">Puing-puing rudal menewaskan dua wanita di Riyadh saat pertempuran di Yaman meningkat</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">aljazeera.com</span> <span>00:54 WIB</span> <span class="terjemah" title="Missile debris kills two women in Riyadh as Yemen fighting intensifies">diterjemahkan</span></p>
+            <p class="alasan">Liputan meluas</p>
+            <p class="ringkas">Kematian terkait konflik pertama di Riyadh sejak Oktober terjadi ketika pertempuran baru memperdalam krisis kemanusiaan di Yaman.</p>
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNYXJwSWxxSFVQNFc0SjVCa3k4WFNaWlFidGtreXdDYzNyQTlOTS11a1lOUkNESy10T1YySG1PRVNPUXZQa2dPZFFLM0RKdXFIWnhFc0JoR2loMDg5c1RFbkJYeU0xUjZQYkd5bWtrN2NmRUZlSUdTUC1zbU41TDVrd1FQeHp3cHFSNGdSVWkwcHhxeXc4OFFmU2FoZks2RV81RlcxclJrNnJPV2VuVmNLRmpiaGp4bFJueGRxdjdXLURha21lUjJuZA?oc=5">reuters.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">06</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQMDRqSVZGN2dTRnNvMmo1S3F5U1BIUWtBSGVFcXFqalVmLVhSVENJdnJyaVg4Mnlyd1ktdFhYanlDeG5NSms5QU9hZDZSMWtNeHRGZWR4eDJSRXVMMi05d0tBaEtHOEhIU0lRR1l4U05QOXJXbTJWT2E3Z3N4VXIwMU05U0FZNExYc1gtZWR4UWJFY3JIdmtEaHgyU3FGN1lqekZEZlpnd3dKaUs5eFdlTnRB?oc=5" hreflang="en">Lula dari Brazil akan kembali ke Davos setelah 20 tahun, mendorong multilateralisme</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">reuters.com</span> <span>00:29 WIB</span> <span class="terjemah" title="Brazil&#x27;s Lula to return to Davos after 20 years, push for multilateralism">diterjemahkan</span></p>
+            <p class="alasan">Liputan meluas</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://www.investing.com/news/economy-news/brazils-lula-to-return-to-davos-after-20-years-push-for-multilateralism-5104162">investing.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">07</span>
+          <div>
+            <h3><a href="https://www.aljazeera.com/news/2026/12/26/at-least-20-dead-as-nigeria-suffers-second-christmas-crush-in-two-days?traffic_source=rss" hreflang="en">Sedikitnya 20 orang tewas saat Nigeria mengalami bencana Natal kedua dalam dua hari</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">aljazeera.com</span> <span>22:43 WIB</span> <span class="terjemah" title="At least 20 dead as Nigeria suffers second Christmas crush in two days">diterjemahkan</span></p>
+            <p class="alasan">Liputan meluas</p>
+            <p class="ringkas">Massa menerobos gerbang sebuah acara di negara bagian Bauchi, sehari setelah 19 orang tewas dalam kecelakaan di Calabar.</p>
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxPSm5ScldKSHRnRzVaLUZRV2MyQ2xXcHlMa2k5Y3p5YjE0TTg3UHVCcktzZm05SGNDX3lfVmZSYTExV2FKMkN3clJTcFBwZ0xJUTRBck40cGlqWHF6NVpQcDQ1M1RkOGRhaGlSQTNST3NxelRiSkJGX25SNXNzMjZHOW5zdVcxRGY4cUdVSUNyNG16MG5semQxVUUyMldnNzdGSl9peElVdVZ3WGZkV05iX01UbEQzd1E?oc=5">reuters.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">08</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxOaWg5RkZ5b0hKQnZaYUtNeE0zSHR1WTVDRElMWGltNkVscUtxaW5mYlRTTEFXcjJpOXFFTk9UNjdINUlDbENRY2ZYZFFhdEVTdUFzR3lLZVI0Zkt6UmNpWW5rd3BRdmdDSnpjYk40OE8wdzI4bk44dmZwSzhpWTlnbGZBdTVzanZJOXludU1oZTdDVFRHVHR0UXkwY3p5SEdMd2Myb0Z2Z1o4a2U3bjBzbXFjTkV6ZTV3SWs5RGE2T1BGQ1lKT2c?oc=5" hreflang="en">Irak menempatkan pasukan keamanan dalam siaga tertinggi secara nasional setelah ancaman Kataib Hizbullah</a></h3>
+            <p class="meta"><span class="media">2 media</span> <span class="sumber">reuters.com</span> <span>21:06 WIB</span> <span class="terjemah" title="Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats">diterjemahkan</span></p>
+            <p class="alasan">Liputan meluas</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://www.aljazeera.com/video/newsfeed/2026/12/26/iraq-on-high-alert-after-kataib-hezbollah-threatens-us-embassy?traffic_source=rss">aljazeera.com</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="ai" id="ai">
+      <div class="judul-bagian"><h2>AI</h2><small>model baru, chip, pendanaan, regulasi, dampak ke pekerjaan</small></div>
+      <article class="sorotan">
+        <div class="isi">
+          <h3><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxOMnRNU3ZNTEF3TXZyMmZRVjltaWlsSGtiRExSeFY2ajNsb0hoZ20ycXhMMWFzQmI0OVNLd0YtNHljbWR3RFl5Y2lmNmFKYl9fdmJWT3ZwVXNpcmNSclVKNWJROWwycXdLWWZpNFZORWhDM2pNM0lwNlkxMzR6cnVlVC1mLUoxaHJ3a3NnX3R3MjJNU2FDVWpCTld3OFhqREh0eGV4bFpPZnl2VnhUTnMtRWtKQ3c0d2dTWlVtR0JYNXNVUzlnSkE?oc=5">Ngeri Serangan Siber AI! Korea Jadi Korban, Data 860.000 Turis Dibobol</a></h3>
+          <p class="meta"><span class="media">11 media</span> <span class="sumber">cnbcindonesia.com</span> <span>21:45 WIB</span></p>
+          <p class="alasan">Keamanan &amp; risiko</p>
+          
+          <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOc25PZmZTTGRfeGFxVDdMeGFFeUxzTk9oVzVrZExuRGpmQk5fNUlWMUg1UUR3bUZxMjR3NmxYelZRYmJZT3RRb2NvbWJFeG1UNDJlS3VOLWFaVVMybDJlWkstbVlJUEdibXZnSGNQX1B3alplZW1ud280NUZxMHhnMlF6SHFJQ0c0MVYtVWQ5SUVsQlpoNVJDRnBMRzgwSE5jUFVDQllZLXNxUEkyY25ETzFhS25wbTdX?oc=5">beritasatu.com</a><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE9xT0NiaFlsTXpvM19TVTl5TGQ1NHJxR2VYQlNPaWN2NGNZNmlJSmliRDlBM1k5TmtlWTFORDRxUXRSOUJQcDFvQnhVaWF4OEYtZlNTdXVXdzJnYlRvckwxUWVNbE1YVmtQOWQ5Z2FVdnZRYjJZMWtn?oc=5">centralbatam.co.id</a><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPWnZYLXgyQ0dSZGk1eHZoaEdKR2M1cm5HNjdUOEVjZUdBekRFMnF1eVd5S3RUQjhuNm50XzcxWFUteW1zc0s4S2pGMHc4dUNhV3JhWktjaTIzdGp4RllrbWxhRW0xc0ItcTZCTFBVN29GZEdiSTBrN3pTNHBoZnhndTBYUkltMlNsUnNicXNWSGdGcnRD?oc=5">gadget.qoo10.co.id</a><a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxQTll0TUVTbGdpaUwwbEFQLTItYWtRN3RjQlhkM0ktOFhSM1lyVmZiT0ZoOER6ajVmNFlHN2RHYm03eXNVUG05QU9TdGRFMlNLWFBsNkc1Y2dzUHF0dnNyTUJhUVBUUkplckFRU09TczNZclFZaW5CWjNOeTNMY3d3dks4QW1KQk0wTFhlaFNGU3J3NnhBZ3JYQjdvU1JGeGM3UWh6U1ZUWDZ3bTJ4S3hmMzg4U2RNWG9KdlYtbHAwaW52ZVVNTHNINXRrMHZ5bndpUGstOHJERGFyWVQ4SV9udk5aa2djY3UyUkJUeQ?oc=5">kompasiana.com</a><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQc2hXLUxmWEkwNnJqWjQtYUl4a2o1eU1BMXdMV09VNElQclZ4NHhvNHVMekpaSVBWQjVET0djbk9POF9LbUZtbkdDR1pLNHBFY3NqRGp1SlpHYTkxVWY4MGN0MHdyWFZRalRPeXRQZWE2b1poOXVWQ0xKNFhjQUxMUlNaLVRPTGFVY0xMZW95WExQeFA3M3hOZjJ0WG94VG5PSEtZ?oc=5">law-justice.co</a><span class="lagi">+5 lagi</span></p>
+        </div>
+        
+      </article>
+      <ol class="daftar">
+        <li>
+          <span class="nomor">02</span>
+          <div>
+            <h3><a href="https://ekonomi.republika.co.id/berita/tqmtb4409/perbankan-semakin-terancam-serangan-siber-peretas-manfaatkan-ai">Perbankan Semakin Terancam Serangan Siber, Peretas Manfaatkan AI</a></h3>
+            <p class="meta"><span class="arah negatif" title="terancam">↓ negatif</span> <span class="media">6 media</span> <span class="sumber">ekonomi.republika.co.id</span> <span>10:03 WIB</span></p>
+            <p class="alasan">Keamanan &amp; risiko</p>
+            <p class="ringkas">NEW YORK -- Lembaga perbankan dan keuangan menghadapi peningkatan serangan siber yang memanfaatkan kecerdasan buatan (AI), sehingga memunculkan kekhawatiran terhadap potensi risiko bagi stabilitas keuangan, menurut laporan Financial Times,...</p>
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZi1uS2xIV2w1OHdINVBRRE1pdnFqdHdxVGl0UEU2SUdWV1IyTDJkMnJJZWxMa2Fkd0oyMThxUGVMZHVfaVRXU0dTUU9RSU1UMG9jWEg2dXlENHNOZjRQTi0wcXRHUXJmdFhzdXVDVlpGcnJ2WERmdEpaOFE1WlNUYXVaNWc2Sk5fZTlZQm5pTElHeVlyVzh4QTR3dmtSckl3bkhMRGtHY0JXb0dGeXVkYzBieHBlMHpSV3hF?oc=5">cnbcindonesia.com</a><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxONm40MnFGMUdSeXR1YldEY2xDZlF3QmlYUXNyTFpXVl81eXRlQ1BDYTVjT1J6TV81blJ6YTc3LXNnTDBLVklJOHlJb01FSEQ5cHZoS1Y3bC1VOFlrZENfem45bk50NWRWNURYeV9hUnh1ZkpjcmltYUw5R0l0X04zcS0zVHlBdmNZOEFPTW5hMnpDbEtNYm51ZzZn0gGfAUFVX3lxTE5BXzRxOElsdm52d1BveGllT08xN3FLV2JuOU10UTd4dXBtUllIS1dwS1MyZHJfZmFEeW9TSXhNaThzMW5hUTZFQ09KTTFoWWRhMjJhTkRKYURLMDBMTnBVSUNlajBZdTJjdzMzR1lhbXlMN2tmTVVLWkR6bTUtb2xaVG1oRHhpMG5GY3BJaXRvWjVXejdKc1ZtSEVnMXlROA?oc=5">dialeksis.com</a><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxQS1VhMUcwWG1DcjY1ZHc5RWh0NFZFYTFoS1JmZGo1Y1dFM1dKNDZNREtZNUNkTzdObjRvLWV0cVBWd1RDb3ZVTmNqZjZuT2NuS2JDWlEzLU5hMzdCNmZDRW4yTEU4V0cwNWNfS0ZtdTY2Q2U5YmpKcTJZTGxCXzVWd0xKTFo5YVhLTklZZXNtc29Wa0VuR3FPOE9RS0xpdi1MVmRBZVZxazY5YzYxYkhzanJKTzNILUhURmJNdVlwbDJIdnM?oc=5">itbeat.id</a><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPZFRPU0NXSFBWWG0yN3N1eUgySlAtTnpYLWRHY09TVkVCcVZUOE14Y1JSdnhVWEJ0UkRUVl9ZUW1UcjUwcHRvbnVUWjE5RkxiaTdmUS1GNGhFbEh5OVN3aWNLU0Y3ZTl4elM2N2VYVHZ4cVV1QmJPeGxOai1XRnVhRVVWelJrazFrS2dJTHNGN1VkdlNNSWtzdTZ1YXU?oc=5">journalarta.com</a><a href="https://katadata.co.id/indepth/opini/6b2cd10a803de/saat-ai-mempercepat-serangan-siber">katadata.co.id</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">03</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxPVHdWOF85eGpDOEwwUVNCU2phNGFpMGJKblVnbkZGY01aUzBxMHV4RjJXN0N3b2FpU3FZbGVPOWRKZndfajYtYlpid3BncEtUdWZJRDRUcktaZUlsbV9WZVRiMDE5QnFGcnUzYk8wUms2YVdSaUdBWkVncE1JQlFYZ2tNM2VyRURDYW5UZlgzWXFTZ0JRMnFuQXZtMWZIZEtVU2pqMlc4QTZ3bENfUVlzb0dBSGdkQdIBuwFBVV95cUxQRXByNjNZWnI2RUU3Z194eXhCLXZCTU54dGhoM2lnVDVDRE5zb1dXdllVWlpxNmMyRWI3aGJhQXFRSldQTFFQbE1ZdU5oeEFVa0ZlTnllM1NKNjNZcHc3NFBoMndGU1VtdndlU2JTcEFDaldlT19BaXU3MW1ZdzZ0ZzhUMVNNeXhvcGJRVHI5TGJFdzNwWHdrZm1EWTAxdWRLcmJlY0NFaVp3VTVBV0FtMFR6eDZMMkZSV2xV?oc=5">Trump Mau Teken Aturan Pembatasan Ekspor Chip AI ke China</a></h3>
+            <p class="meta"><span class="arah negatif" title="pembatasan">↓ negatif</span> <span class="media">5 media</span> <span class="sumber">finance.detik.com</span> <span>17:00 WIB</span></p>
+            <p class="alasan">Regulasi &amp; hukum</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5TRGNrN2Vhcnh0NWlWTEgzeng1b29VR2Nma3ZqQ0p5VlhsR19LdndQMTE1MU95ZjFaRnJVV3h2UXdIS0RQeTNYOG9oajdzdElBaGw1Vkc1SVY5UFZpdDVCNjMxYXBwdjVkOEQ4?oc=5">cwibc.co.id</a><a href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBfeG5fNm5UZ3Y0SkNleDFXaFdlV2FhNzNCM3NFRllidHBDbUlUTldzSEZUM2ItX2Jza201REJQLVRnSm9fZ3BqS3E1M2tnMUdtX1FYWWx1SEpIZjVzTXI1UFYza0FheXlBbXAwOUpzRnFmUk9ybjZYUy04ZnVzZw?oc=5">demokratis.co.id</a><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOTS1vTW9IYjhfdG9XaGc1NjJ0SkVzVkNIZzdRSkhLY0tUbndjSTdnbFNjLW9wRlVOdlA3c3hrVnVDYW9iMFVxOWJuMlZSVXgtR2ZXOFZKczV4MEt3WEM0RC1EbjRnS2lJY3dCOG94eTdTMUdOcUJuOHljYnNNX1BHOUktZUpwaHZnenVXWkZnS1BaSDkzUUZtNzZpbXdyV1BiUWttdHJEeC1QeW1YSDQ5R3BqNVV3bi1FQzd4Qg?oc=5">money.kompas.com</a><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE9yTUFfOHNWMXZleThUanh6czlrai1NVFNFaUoyRGJMeWY1VEYzczVVN195RmFpUXZlS3VVZHV3ZFBybFhGaGdQaHVlbXdoZ0MxT2Y1WVRPdWxoSUpfWmw4Y1VNdkVDemNUb1V5cnhwYWRTLWhubDVCa3ZCVy0?oc=5">peradaban.id</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">04</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOakhRSHRwS3FiamVYN1c5Y2ZwYTNDNlJIdnRNY09xcnRVZTRxeXdUcFg3MmlHS2lQU3htSjlaMVlUVnl5aE05dHhWM01NcU1WRlRXa0FvSjMxRkRSdWFJOFpodVVyT1AtNlZEdnEzd3J2Wm1ZRTJoX0NJT3FQcUtOcjV4d1cwWXZUMnR2UHN6dTIwaHhLY0NnUFdjdmtCNzZZSlpiUkFQaEc4ZE9oVTZYX3VZcWtva0dMRzVxWU1PM0w?oc=5" hreflang="en">Amazon Mengadakan Pembicaraan Dengan OpenAI dan Meta tentang Agen Belanja AI</a></h3>
+            <p class="meta"><span class="media">4 media</span> <span class="sumber">clashreport.com</span> <span>02:40 WIB</span> <span class="terjemah" title="Amazon Holds Talks With OpenAI and Meta on AI Shopping Agents">diterjemahkan</span></p>
+            <p class="alasan">Model &amp; produk</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQMi01cGRsZXFrczJ3REpZWjM5Q2dJU0xyYUFIUm00bnVCSnBPbDZjalFXQ2FyVVRBel82UjVlRC1VX3FZenJVazh5ZWRpeEZjdGRKYlJnS29ZTkptVXF4M0RsbkpuRkZEYzA1Wm1DamF3WEJkSDNTU056SUZYa0g3ekh0eWRMeGc1UDdv?oc=5">latintimes.com</a><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxOODJSMkl3RUtNeTZQQ251VnZ5V1JNWG1WSWJHd2FtdU5MMWhrMElVMDEtZHRfLUhnTEpDZEJUU0VxTnkwVEZNVllyRmxWM0pOSjVtMElma3ctcDJDVWxFNEZwYkVhMWlFWVBWME1temx5LXpSaUlsRDNycWR0NUNDZnNkTXI1bGkwZjVHQlpGbw?oc=5">seekingalpha.com</a><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOaGFHVDd1TlR5NlhJNUJ0OGpWOGNEZUpjM0lsWGpGZ3EzZUVrZlloQnRZdlRPcDA5ZmJWTUp0N1QxUUIydTJXVGFjZkNjdU5SeHF6Vk9vRmd0bTB6VnZ3RmRUcFJMS2NQLUJrRzJjQnBzT1pDVHdoX1J4NkJfMk84WkRXbExRUFliZGVpMjJ0YlBiTmJk?oc=5">theinformation.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">05</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPNllPdGpTejZYQjJKOWtKSEsxVF9ack1rbGpMNFd1ZHhuZ0tNZ1NyTzI4VXRUTUFZdk5ZenVZR25ucWRzczNKVWVxdjgxYXdURWN5Z0ZQbjFKNzQ1WEk1MGR5Tk1UMlhLRkxSaThwa1lWZXNydFNTekQ4dXZvUDVRbURHLUhSbk1RT3lSUXN4Zzd5NUJjbUtrejFDTTdfZw?oc=5" hreflang="en">Jika Analis Paling Bullish di Wall Street Benar, Nvidia Akan Menjadi Perusahaan senilai $8.4 Triliun pada Akhir tahun 2027</a></h3>
+            <p class="meta"><span class="media">4 media</span> <span class="sumber">finance.yahoo.com</span> <span>08:20 WIB</span> <span class="terjemah" title="If Wall Street’s Most Bullish Analyst Is Right, Nvidia Will Be an $8.4 Trillion Company by the End of 2027">diterjemahkan</span></p>
+            <p class="alasan">Chip &amp; infrastruktur</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOUS1xSjU5MGQ5U3c5Q1kwZGtXM3dHczNqUm1hY2xGOU5tVVBTdHl2clg0TnBORkp2bHRTcHhIcXlfc2FLdHFfTkxlYW1DVnc4eDlmSFprMWxZSVdfbE1oOEdsbnhRX0Y5WFg4NlFDbmh2NWJidi1HMzdFbHZxVnRGOWE3MzhJMnlyODN3UnZud1ZVOTlCN1NSc01nd1Rjc3lv?oc=5">fool.com</a><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPU1NpM21uVW0tVzByY1ZFZVNUOEt1ZFZYcWFTZXZ2WnNHZkl2alZkd0tqMVJiVDlua0FiY3IwMjFaMTJ1c0hSNkZYcnRUSE1WcEo5WFhWMlZBVHVqdHhhamZDRnEyeVU0XzJfVXh0TlFHd1lDRG9obmdvZ3F2VXdIWkE2QXNmeVdmdHA5RVhWQkw2cXVmMzFXeFVQWmhCWUpVcHpYQmtnZmNzUlVnRS14UlNMakpaTWh1T1ZJbmttaw?oc=5">nasdaq.com</a><a href="https://news.google.com/rss/articles/CBMilgJBVV95cUxOUVo1ZDQxSHRLQVVqODJEMVloR3R6NmktRGNQc0lYMDBielhmT3lQdU05V19JV0sxcGZ6Uk9LR0VIa09qZ0NpR3FIVjNLSnRtZHljRFFBZmdveUdhbmI4UTlIODVEa295WFlJTFlEUXUyY0ViNkR3YjF5TlY2aGNqaGczaXVVVzRqZlFSNWxGMlFaNTVvVUdrQllad09DSE0yUWQ0UzhMNURzWVFtRnpvdi0yLVJoNkptSEJvbGd4QWplOEVpRVdYMlpKZzdUWXA1c25jN0l1elNtTEQ4OWhiZktpOEVjQk1EUW5sOS1JdHJnVTd3Ml9NZWh6Z3Q1d1JnTGFPZVE1OXhPZlNrS3RkOTNxekQ0dw?oc=5">theglobeandmail.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">06</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFAzX3N0UklodHVWbEhNbjJqVENNUXlpUWd0VkNwaXJUYUZkbVBiYjZnRmJicUhmMVZfbDA2OTh1d2ZPU1V3dDdQa09BU2JjWDNWZnpEMVdyS1RiN3otQ2YtZTRneE9tMnF2R1E?oc=5">OJK Soroti Risiko Investasi AI bagi Ekonomi Global 2027</a></h3>
+            <p class="meta"><span class="media">3 media</span> <span class="sumber">cwibc.co.id</span> <span>00:06 WIB</span></p>
+            <p class="alasan">Keamanan &amp; risiko</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPYUlGeHhKRWVYc3pCRUVjUm5yUm02M29zYk5YNm1pTjRDcDJyVlRhVDh1MWNHM2xRRS11bVd6SHQ5YVhOekcxVzk3OEpoOWItUkl3OWpfX0l0WEsyaS1KUnhvZWlUVWF2SUhTWFhZREJ6bGhma2ZvVVVKbE00NzhtTVJHRQ?oc=5">centralbatam.co.id</a><a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTFBNb1dUeDRvNGdZRldOTmY1ME9Eay1KanQ1eVZsZlBUbnlfVXpCNzdfWVBIZldRak1Cd3daZ0RucmdSaWowWHpHbGtHQnZlYkotWWlPN1h0ckFhaGxkZGN2TGhSNUQ?oc=5">limapagi.id</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">07</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNZlpWOEpDRkNaeDVIQk1HaFlvN2lfT28tX1UxYUhVckM1d3JhR0FpLTgyZ1lqSFplV3BrWms1b2l0RjA2d2FBeTZma3NOVDlaamVScjBkbFhCcEl0amtjOEwyOHowaFBGNmFCcXFPV1VRYmhrRjV2SXVQa28yMFQ4MG1obDREMU5XWXk0d2hPRDlzRFJGY24wdVRMdw?oc=5" hreflang="en">Jika Anthropic dan Broadcom Keduanya Bernilai $2 Triliun, Saham Alphabet Adalah Pembelian Besar</a></h3>
+            <p class="meta"><span class="media">3 media</span> <span class="sumber">finance.yahoo.com</span> <span>19:50 WIB</span> <span class="terjemah" title="If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy">diterjemahkan</span></p>
+            <p class="alasan">Pendanaan &amp; bisnis</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOLVVmcWxHVm10VVlSMHFHVzNvdEZudHhXaWh5d1RpaF9MQ21JZHJ2MnotY21JMmFMaEhkVDRRb05LREpvQXFjalFqdDlpdHhVeEJqR0NYYm1WVGxpaDFlaFNKWC0tdG9OYTZmRnhoNldLNzN5UnRfVkNGa3IyLXlNRkE1T2lyMWEzNV9QdVdUeE5mY19hOFl2NWZJaFpqQWNNLVkxTWRSMk9PTGRtZ1g2TFBxMUo5VE8zbmdhUjJR?oc=5">fool.com</a><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPTHlOUk1pOGhZT3VQUE5JMEhRQm1ST0RjODNWWEh1cnNNSE1pZHFYaTJTTElGaXYwdDNVRmF1U0l5Rm9zT3NsdHp4cFkxN2ZQQ0NjN21YQXM4aVprNTRVYWNWdnY5NkpnMl9ZcW8ya2QtMmVKODl1Mzg0MVNibm1BcW53eFlYVU56OHZjQU1YNHNSRy1zOTM4c1VVTjdWWXdSejlCM2xQd3hmWEtOUk9MMElR?oc=5">nasdaq.com</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="nomor">08</span>
+          <div>
+            <h3><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNSnhVZ3pKdW8wWXF6a1Vkd1FQanhKWUk0S1ZQRFlVdmxEZVZvT3o0bjIwNEwzTDJ6ZjR2dWVJZFFfOTNPUU9yUk85OC1rYVp5QmFsbW5QM0k1cGRFd1I4bHpJcFlFc01jeE8yckZZNHZqazBSM2IxcHRsUmJKTjB5RF8tU0ZIZElxN3llZHlleVYxa2t5MGVfdEx0NA?oc=5" hreflang="en">SpaceX Bisa Menjadi Pelanggan Terbesar Nvidia di Tahun 2027. Inilah Artinya Bagi Pembuat Chip.</a></h3>
+            <p class="meta"><span class="media">3 media</span> <span class="sumber">finance.yahoo.com</span> <span>19:05 WIB</span> <span class="terjemah" title="SpaceX Could Become Nvidia’s Biggest Customer in 2027. Here’s What It Means for the Chipmaker.">diterjemahkan</span></p>
+            <p class="alasan">Chip &amp; infrastruktur</p>
+            
+            <p class="juga"><span>juga di</span><a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxPRzJNVUF4WkItdEhxMV9IakNFeGlKRGtHOVIzQ2RDWklKbzVUSzNfY0hjS1VDbERzUmE3NzlxcFBHWDRORDhpREZ1Z2pRbm40Q1V4WUdGTGg4Wm11dXFQZFRoekNRSGplTmFucWR1cmdaejk4RV9zcFcxOFlWSEJmMTcyVWFEYjRvb2tMM0c5SkxTdWlPVTVHLVRnQnVzSDV0NG16bTVQbHFkS0FNTzg2VV9vYmNSU2NaWDdXLW5sVHFQQ2ljUmlWeVpiLV9xUQ?oc=5">fool.com</a><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOTk9vSnFwWWlHOWlhQWJ2b1VwUG9uX1N0VDl2SjRmVHFzUGZobUhkNEJFdzdwd2NjS2E0LVVzSzZ3QXE4UDVRMVpleXhiWWQ0ZU82dEJ5RVB1d2M5YzcyOXp4eUJ2cTNpYkU4dWsxUkRKby13SEJyUXhIN0Q4MnRvdUd1bnh6VjhpQkFYdGtnb1dQY3R5eTlEeTJnTXI2SElCYVJNYzJuQ1dQc2ZvZEFMSQ?oc=5">nasdaq.com</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <footer>
+      Disusun 08:08 WIB · <a href="2026-12-26.html">Edisi sebelumnya</a> · <a href="index.html">Kalender berita</a>.
+      <br>Tautan menuju penerbit aslinya. Kutipan pendek untuk keperluan baca pribadi.
+    </footer>
+  </div>
+</body>
+</html>
